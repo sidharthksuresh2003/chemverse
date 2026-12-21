@@ -19,14 +19,22 @@ button:disabled{opacity:.6}
 .small{color:#aabbd0;font-size:14px}
 #game{display:none}
 #feedback{font-weight:bold;margin-top:15px}
+#musicBtn{background:#344967;color:white;margin-bottom:15px}
 </style>
 </head>
 <body>
+
 <header>
 <h1>🧪 CHEMVERSE</h1>
 <p>LEARN • PLAY • COMPETE</p>
 </header>
+
 <main>
+
+<section class="card">
+<button id="musicBtn" onclick="toggleMusic()">🔊 MUSIC ON</button>
+</section>
+
 <section class="card" id="register">
 <h2>🕵️ Chemical Detective</h2>
 <p>Welcome, Detective! Solve chemistry mysteries and earn points.</p>
@@ -52,13 +60,41 @@ button:disabled{opacity:.6}
 <p>Great work, Detective!</p>
 <button onclick="playClick();location.reload()">Play Again</button>
 </section>
+
 </main>
 
+<audio id="bgMusic" loop preload="auto">
+<source src="chemical%20detective%20bgm.mp3" type="audio/mpeg">
+</audio>
+
 <script>
+
+// BACKGROUND MUSIC
+const bgMusic=document.getElementById("bgMusic");
+let musicOn=true;
+
+function startMusic(){
+if(!musicOn)return;
+bgMusic.play().catch(()=>{});
+}
+
+function toggleMusic(){
+musicOn=!musicOn;
+const btn=document.getElementById("musicBtn");
+
+if(musicOn){
+startMusic();
+btn.textContent="🔊 MUSIC ON";
+}else{
+bgMusic.pause();
+btn.textContent="🔇 MUSIC OFF";
+}
+}
+
 // SOUND EFFECTS
 let audioContext;
 
-function playTone(frequency, duration, type="sine", volume=0.08){
+function playTone(frequency,duration,type="sine",volume=0.08){
 try{
 if(!audioContext){
 audioContext=new (window.AudioContext||window.webkitAudioContext)();
@@ -106,6 +142,9 @@ let index=0,score=0,answered=false,name="";
 function startGame(){
 name=document.getElementById("player").value.trim();
 if(!name){alert("Please enter your name!");return;}
+
+startMusic();
+
 document.getElementById("register").style.display="none";
 document.getElementById("game").style.display="block";
 showQuestion();
@@ -156,6 +195,7 @@ document.getElementById("result").style.display="block";
 document.getElementById("finalName").textContent="Detective: "+name;
 document.getElementById("finalScore").textContent=score+" / 50 points";
 }
+
 </script>
 </body>
 </html>

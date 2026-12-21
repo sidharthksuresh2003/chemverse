@@ -1,60 +1,96 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>CHEMVERSE - Home</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;
- background:#101827;
- color:white;
- font-family:Arial,sans-serif;
- text-align:center;
+* {
+  box-sizing: border-box;
 }
-header{
- padding:55px 15px 35px;
- background:#172b40;
+
+body {
+  margin: 0;
+  background: #101827;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
 }
-h1{
- font-size:42px;
- color:#36d9ff;
- margin:0 0 12px;
+
+header {
+  padding: 55px 15px 35px;
+  background: #172b40;
 }
-header p{color:#b8c9da}
-.container{
- max-width:500px;
- margin:35px auto;
- padding:15px;
+
+h1 {
+  font-size: 42px;
+  color: #36d9ff;
+  margin: 0 0 12px;
 }
-.game{
- background:#1c3048;
- padding:25px;
- margin:22px 0;
- border-radius:16px;
- border:1px solid #34516d;
+
+header p {
+  color: #b8c9da;
 }
-.game h2{margin-top:0}
-.game p{color:#bdcddd}
-a{
- display:block;
- background:#00a8ff;
- color:white;
- text-decoration:none;
- padding:14px;
- border-radius:9px;
- font-weight:bold;
- margin-top:18px;
+
+.container {
+  max-width: 500px;
+  margin: 35px auto;
+  padding: 15px;
 }
-a:hover{background:#0086cc}
-footer{
- color:#8095aa;
- padding:25px;
+
+.game {
+  background: #1c3048;
+  padding: 25px;
+  margin: 22px 0;
+  border-radius: 16px;
+  border: 1px solid #34516d;
+}
+
+.game h2 {
+  margin-top: 0;
+}
+
+.game p {
+  color: #bdcddd;
+}
+
+a {
+  display: block;
+  background: #00a8ff;
+  color: white;
+  text-decoration: none;
+  padding: 14px;
+  border-radius: 9px;
+  font-weight: bold;
+  margin-top: 18px;
+}
+
+a:hover {
+  background: #0086cc;
+}
+
+footer {
+  color: #8095aa;
+  padding: 25px;
+}
+
+.music-btn {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  padding: 12px 18px;
+  border-radius: 30px;
+  background: #00e5ff;
+  color: #101827;
+  border: none;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 999;
 }
 </style>
 </head>
+
 <body>
 
 <header>
@@ -63,6 +99,7 @@ footer{
 </header>
 
 <div class="container">
+
 <h2>CHOOSE YOUR GAME</h2>
 
 <div class="game">
@@ -80,6 +117,32 @@ footer{
 </div>
 
 <footer>CHEMVERSE © 2026</footer>
+
+<audio id="bgMusic" loop>
+  <source src="the_measured_outcome.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
+🎵 Play Music
+</button>
+
+<script>
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+
+function toggleMusic() {
+  if (music.paused) {
+    music.play().then(() => {
+      btn.innerHTML = "🔇 Stop Music";
+    }).catch(() => {
+      alert("Music play cheyyan veendum try cheyyu.");
+    });
+  } else {
+    music.pause();
+    btn.innerHTML = "🎵 Play Music";
+  }
+}
+</script>
 
 </body>
 </html>

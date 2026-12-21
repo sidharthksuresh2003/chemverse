@@ -144,11 +144,62 @@ h1 {
     <div id="options" class="options"></div>
     <p id="feedback"></p>
 
-    <button id="startBtn" onclick="startGame()">START GAME</button>
+    <button id="startBtn" onclick="playClick();startGame()">START GAME</button>
     <p class="small">Answer as many questions as you can in 30 seconds!</p>
 </div>
 
 <script>
+
+// SOUND EFFECTS
+
+let audioContext;
+
+function playTone(frequency, duration, type="sine", volume=0.08){
+    try{
+        if(!audioContext){
+            audioContext = new (window.AudioContext || window.webkitAudioContext)();
+        }
+
+        if(audioContext.state === "suspended"){
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.type = type;
+        oscillator.frequency.value = frequency;
+
+        gain.gain.setValueAtTime(volume, audioContext.currentTime);
+        gain.gain.exponentialRampToValueAtTime(
+            0.001,
+            audioContext.currentTime + duration
+        );
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + duration);
+
+    }catch(e){}
+}
+
+function playClick(){
+    playTone(650, 0.08, "sine", 0.06);
+}
+
+function playCorrect(){
+    playTone(850, 0.12, "sine", 0.08);
+    setTimeout(() => playTone(1100, 0.16, "sine", 0.08), 100);
+}
+
+function playWrong(){
+    playTone(220, 0.2, "triangle", 0.07);
+}
+
+// GAME DATA
+
 const elements = [
     {name:"Hydrogen",symbol:"H"},
     {name:"Helium",symbol:"He"},
@@ -271,18 +322,27 @@ function nextQuestion() {
 function checkAnswer(choice) {
     if (!playing) return;
 
+    playClick();
+
     document.querySelectorAll(".options button").forEach(button => {
         button.disabled = true;
     });
 
     if (choice === correctAnswer) {
         score += 10;
+        playCorrect();
+
         document.getElementById("feedback").textContent =
             "✅ Correct! +10";
+
         document.getElementById("feedback").style.color = "#65e6c4";
+
     } else {
+        playWrong();
+
         document.getElementById("feedback").textContent =
             "❌ Correct answer: " + correctAnswer;
+
         document.getElementById("feedback").style.color = "#ff8b8b";
     }
 
@@ -293,20 +353,24 @@ function checkAnswer(choice) {
 
 function endGame() {
     playing = false;
+
     clearInterval(timer);
     clearTimeout(questionTimeout);
 
     document.getElementById("question").textContent = "Game Over!";
+
     document.getElementById("instruction").textContent =
         "Your final score: " + score;
 
     document.getElementById("options").innerHTML = "";
+
     document.getElementById("feedback").textContent =
         "⚛️ Great effort! Try again and beat your score.";
 
     document.getElementById("startBtn").textContent = "PLAY AGAIN";
     document.getElementById("startBtn").style.display = "block";
 }
+
 </script>
 
 </body>

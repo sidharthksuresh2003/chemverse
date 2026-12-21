@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Playground</title>
+<style>
+* {
+    box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+        min-height: 100vh;
+          background: linear-gradient(135deg, #10172a, #243b55);
+            color: white;
+              font-family: Arial, sans-serif;
+                display: flex;
+                  justify-content: center;
+                    align-items: center;
+                      padding: 15px;
+                      }
+
+                      .game {
+                        width: 100%;
+                          max-width: 420px;
+                            text-align: center;
+                              background: #18243a;
+                                padding: 25px 18px;
+                                  border-radius: 22px;
+                                    box-shadow: 0 10px 35px #0006;
+                                    }
+
+                                    h1 {
+                                      font-size: 25px;
+                                        color: #65e6c4;
+                                          margin-bottom: 5px;
+                                          }
+
+                                          .subtitle, .small {
+                                            color: #aab8ca;
+                                              font-size: 13px;
+                                              }
+
+                                              .stats {
+                                                display: flex;
+                                                  justify-content: space-around;
+                                                    background: #263750;
+                                                      padding: 15px;
+                                                        border-radius: 12px;
+                                                          margin: 22px 0;
+                                                            font-weight: bold;
+                                                            }
+
+                                                            .stats span {
+                                                              color: #65e6c4;
+                                                                display: block;
+                                                                  font-size: 22px;
+                                                                    margin-top: 5px;
+                                                                    }
+
+                                                                    .question-box {
+                                                                      background: #263750;
+                                                                        padding: 22px 10px;
+                                                                          border-radius: 15px;
+                                                                          }
+
+                                                                          #level {
+                                                                            color: #65e6c4;
+                                                                              font-size: 12px;
+                                                                                letter-spacing: 2px;
+                                                                                }
+
+                                                                                #question {
+                                                                                  font-size: 32px;
+                                                                                    margin: 15px 0;
+                                                                                    }
+
+                                                                                    #instruction {
+                                                                                      color: #bdc9d9;
+                                                                                        font-size: 14px;
+                                                                                        }
+
+                                                                                        .options {
+                                                                                          display: grid;
+                                                                                            grid-template-columns: 1fr 1fr;
+                                                                                              gap: 12px;
+                                                                                                margin-top: 20px;
+                                                                                                }
+
+                                                                                                .options button {
+                                                                                                  background: #344967;
+                                                                                                    color: white;
+                                                                                                      border: 2px solid transparent;
+                                                                                                        padding: 17px 8px;
+                                                                                                          border-radius: 12px;
+                                                                                                            font-size: 17px;
+                                                                                                              font-weight: bold;
+                                                                                                                cursor: pointer;
+                                                                                                                }
+
+                                                                                                                .options button:active {
+                                                                                                                  transform: scale(0.96);
+                                                                                                                  }
+
+                                                                                                                  .options button:disabled {
+                                                                                                                    opacity: 0.8;
+                                                                                                                    }
+
+                                                                                                                    #feedback {
+                                                                                                                      min-height: 25px;
+                                                                                                                        font-weight: bold;
+                                                                                                                        }
+
+                                                                                                                        #startBtn {
+                                                                                                                          width: 100%;
+                                                                                                                            padding: 16px;
+                                                                                                                              border: none;
+                                                                                                                                border-radius: 12px;
+                                                                                                                                  background: #65e6c4;
+                                                                                                                                    color: #102033;
+                                                                                                                                      font-size: 17px;
+                                                                                                                                        font-weight: bold;
+                                                                                                                                          margin-top: 10px;
+                                                                                                                                            cursor: pointer;
+                                                                                                                                            }
+}
+</style>
+</head>
+<body>
+<div class="game">
+    <h1>⚛️ Periodic Table Challenge</h1>
+      <p class="subtitle">Test your Chemistry knowledge!</p>
+
+        <div class="stats">
+            <div>🏆 Score <span id="score">0</span></div>
+                <div>⏳ Time <span id="time">30</span>s</div>
+                  </div>
+
+                    <div class="question-box">
+                        <p id="level">QUESTION 1</p>
+                            <h2 id="question">Ready?</h2>
+                                <p id="instruction">Press Start to play</p>
+                                  </div>
+
+                                    <div id="options" class="options"></div>
+
+                                      <p id="feedback"></p>
+
+                                        <button id="startBtn" onclick="startGame()">START GAME</button>
+                                          <p class="small">Answer as many questions as you can in 30 seconds!</p>
+                                          </div>
+<script>const elements = [
+    {name:"Hydrogen", symbol:"H"},
+      {name:"Helium", symbol:"He"},
+        {name:"Lithium", symbol:"Li"},
+          {name:"Beryllium", symbol:"Be"},
+            {name:"Boron", symbol:"B"},
+              {name:"Carbon", symbol:"C"},
+                {name:"Nitrogen", symbol:"N"},
+                  {name:"Oxygen", symbol:"O"},
+                    {name:"Fluorine", symbol:"F"},
+                      {name:"Neon", symbol:"Ne"},
+                        {name:"Sodium", symbol:"Na"},
+                          {name:"Magnesium", symbol:"Mg"},
+                            {name:"Aluminium", symbol:"Al"},
+                              {name:"Silicon", symbol:"Si"},
+                                {name:"Phosphorus", symbol:"P"},
+                                  {name:"Sulfur", symbol:"S"},
+                                    {name:"Chlorine", symbol:"Cl"},
+                                      {name:"Argon", symbol:"Ar"},
+                                        {name:"Potassium", symbol:"K"},
+                                          {name:"Calcium", symbol:"Ca"},
+                                            {name:"Iron", symbol:"Fe"},
+                                              {name:"Copper", symbol:"Cu"},
+                                                {name:"Zinc", symbol:"Zn"},
+                                                  {name:"Silver", symbol:"Ag"},
+                                                    {name:"Gold", symbol:"Au"},
+                                                      {name:"Mercury", symbol:"Hg"},
+                                                        {name:"Lead", symbol:"Pb"},
+                                                          {name:"Tin", symbol:"Sn"},
+                                                            {name:"Iodine", symbol:"I"},
+                                                              {name:"Bromine", symbol:"Br"}
+                                                              ];
+
+                                                              let score = 0;
+                                                              let time = 30;
+                                                              let questionNumber = 0;
+                                                              let timer;
+                                                              let correctAnswer = "";
+                                                              let playing = false;
+
+                                                              function startGame() {
+                                                                score = 0;
+                                                                  time = 30;
+                                                                    questionNumber = 0;
+                                                                      playing = true;
+
+                                                                        document.getElementById("score").textContent = score;
+                                                                          document.getElementById("time").textContent = time;
+                                                                            document.getElementById("startBtn").style.display = "none";
+                                                                              document.getElementById("feedback").textContent = "";
+
+                                                                                nextQuestion();
+
+                                                                                  clearInterval(timer);
+                                                                                    timer = setInterval(() => {
+                                                                                        time--;
+                                                                                            document.getElementById("time").textContent = time;
+
+                                                                                                if (time <= 0) endGame();
+                                                                                                  }, 1000);
+                                                                                                  }
+
+                                                                                                  function nextQuestion() {
+                                                                                                    if (!playing) return;
+
+                                                                                                      questionNumber++;
+
+                                                                                                        const element = elements[
+                                                                                                            Math.floor(Math.random() * elements.length)
+                                                                                                              ];
+
+                                                                                                                const askSymbol = Math.random() < 0.5;
+
+                                                                                                                  if (askSymbol) {
+                                                                                                                      document.getElementById("question").textContent = element.name;
+                                                                                                                          document.getElementById("instruction").textContent =
+                                                                                                                                "Choose the correct chemical symbol";
+                                                                                                                                    correctAnswer = element.symbol;
+                                                                                                                                      } else {
+                                                                                                                                          document.getElementById("question").textContent = element.symbol;
+                                                                                                                                              document.getElementById("instruction").textContent =
+                                                                                                                                                    "Identify the element";
+                                                                                                                                                        correctAnswer = element.name;
+                                                                                                                                                          }
+
+                                                                                                                                                            document.getElementById("level").textContent =
+                                                                                                                                                                "QUESTION " + questionNumber;
+
+                                                                                                                                                                  let choices = [correctAnswer];
+
+                                                                                                                                                                    while (choices.length < 4) {
+                                                                                                                                                                        const random = elements[
+                                                                                                                                                                              Math.floor(Math.random() * elements.length)
+                                                                                                                                                                                  ];
+
+                                                                                                                                                                                      const answer = askSymbol ? random.symbol : random.name;
+
+                                                                                                                                                                                          if (!choices.includes(answer)) choices.push(answer);
+                                                                                                                                                                                            }
+
+                                                                                                                                                                                              choices.sort(() => Math.random() - 0.5);
+
+                                                                                                                                                                                                const options = document.getElementById("options");
+                                                                                                                                                                                                  options.innerHTML = "";
+
+                                                                                                                                                                                                    choices.forEach(choice => {
+                                                                                                                                                                                                        const button = document.createElement("button");
+                                                                                                                                                                                                            button.textContent = choice;
+
+                                                                                                                                                                                                                button.onclick = () => checkAnswer(choice, button);
+
+                                                                                                                                                                                                                    options.appendChild(button);
+                                                                                                                                                                                                                      });
+                                                                                                                                                                                                                      }
+
+                                                                                                                                                                                                                      function checkAnswer(choice, button) {
+                                                                                                                                                                                                                        if (!playing) return;
+
+                                                                                                                                                                                                                          const buttons = document.querySelectorAll(".options button");
+                                                                                                                                                                                                                            buttons.forEach(btn => btn.disabled = true);
+
+                                                                                                                                                                                                                              if (choice === correctAnswer) {
+                                                                                                                                                                                                                                  score += 10;
+                                                                                                                                                                                                                                      document.getElementById("feedback").textContent = "✅ Correct! +10";
+                                                                                                                                                                                                                                          document.getElementById("feedback").style.color = "#65e6c4";
+                                                                                                                                                                                                                                            } else {
+                                                                                                                                                                                                                                                document.getElementById("feedback").textContent =
+                                                                                                                                                                                                                                                      "❌ Correct answer: " + correctAnswer;
+                                                                                                                                                                                                                                                          document.getElementById("feedback").style.color = "#ff8b8b";
+                                                                                                                                                                                                                                                            }
+
+                                                                                                                                                                                                                                                              document.getElementById("score").textContent = score;
+
+                                                                                                                                                                                                                                                                setTimeout(nextQuestion, 650);
+                                                                                                                                                                                                                                                                }
+
+                                                                                                                                                                                                                                                                function endGame() {
+                                                                                                                                                                                                                                                                  playing = false;
+                                                                                                                                                                                                                                                                    clearInterval(timer);
+
+                                                                                                                                                                                                                                                                      document.getElementById("question").textContent = "Game Over!";
+                                                                                                                                                                                                                                                                        document.getElementById("instruction").textContent =
+                                                                                                                                                                                                                                                                            "Your final score: " + score;
+                                                                                                                                                                                                                                                                              document.getElementById("options").innerHTML = "";
+                                                                                                                                                                                                                                                                                document.getElementById("feedback").textContent =
+                                                                                                                                                                                                                                                                                    "⚛️ Great effort! Try again and beat your score.";
+
+                                                                                                                                                                                                                                                                                      document.getElementById("startBtn").textContent = "PLAY AGAIN";
+                                                                                                                                                                                                                                                                                        document.getElementById("startBtn").style.display = "block";
+                                                                                                                                                                                                                                                                                        }
+
+//# sourceURL=script.js
+</script>
+</body>
+</html>

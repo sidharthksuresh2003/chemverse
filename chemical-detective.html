@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHEMVERSE - Chemical Detective</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
+header{text-align:center;padding:25px 15px;background:#172b40}
+header h1{color:#42e6a4;margin:5px}
+header p{color:#b8c8d8}
+main{max-width:600px;margin:25px auto;padding:15px}
+.card{background:#1c2b40;border:1px solid #344b60;border-radius:16px;padding:22px;margin-bottom:18px}
+input{width:100%;padding:14px;border-radius:9px;border:0;font-size:16px;margin:10px 0}
+button{background:#27c995;color:#071c19;border:0;padding:14px;border-radius:9px;font-size:16px;font-weight:bold;width:100%;margin-top:10px}
+button.option{background:#30445c;color:white;text-align:left}
+button:disabled{opacity:.6}
+.small{color:#aabbd0;font-size:14px}
+#game{display:none}
+#feedback{font-weight:bold;margin-top:15px}
+</style>
+</head>
+<body>
+<header>
+<h1>🧪 CHEMVERSE</h1>
+<p>LEARN • PLAY • COMPETE</p>
+</header>
+<main>
+<section class="card" id="register">
+<h2>🕵️ Chemical Detective</h2>
+<p>Welcome, Detective! Solve chemistry mysteries and earn points.</p>
+<label>Your name</label>
+<input id="player" placeholder="Enter your name">
+<button onclick="startGame()">Start Investigation</button>
+</section>
+
+<section class="card" id="game">
+<p class="small" id="progress"></p>
+<h2 id="question"></h2>
+<p id="clue"></p>
+<div id="options"></div>
+<p id="feedback"></p>
+<p>⭐ Score: <span id="score">0</span></p>
+<button id="next" onclick="nextQuestion()" style="display:none">Next Case →</button>
+</section>
+
+<section class="card" id="result" style="display:none">
+<h2>🏆 Investigation Complete!</h2>
+<h3 id="finalName"></h3>
+<h1 id="finalScore"></h1>
+<p>Great work, Detective!</p>
+<button onclick="location.reload()">Play Again</button>
+</section>
+</main>
+<script>
+const cases=[
+{q:"A white precipitate forms when silver nitrate is added to a solution. It dissolves in ammonia. Which ion is present?",c:"Think about the characteristic silver halide tests.",o:["Chloride (Cl⁻)","Sulphate (SO₄²⁻)","Nitrate (NO₃⁻)","Carbonate (CO₃²⁻)"],a:0,e:"AgCl is a white precipitate and dissolves in dilute ammonia."},
+{q:"Which gas turns limewater milky?",c:"This gas forms an insoluble carbonate.",o:["Oxygen","Hydrogen","Carbon dioxide","Nitrogen"],a:2,e:"CO₂ reacts with limewater to form CaCO₃."},
+{q:"What is the oxidation state of Mn in KMnO₄?",c:"Remember K is +1 and oxygen is -2.",o:["+2","+4","+6","+7"],a:3,e:"1 + x - 8 = 0, so Mn = +7."},
+{q:"Which element has atomic number 17?",c:"It belongs to the halogen family.",o:["Fluorine","Chlorine","Bromine","Iodine"],a:1,e:"Chlorine has atomic number 17."},
+{q:"Which bond is present in a water molecule?",c:"Consider the difference in electronegativity.",o:["Ionic","Metallic","Polar covalent","Non-polar covalent"],a:2,e:"O-H bonds are polar covalent bonds."}
+];
+let index=0,score=0,answered=false,name="";
+function startGame(){
+name=document.getElementById("player").value.trim();
+if(!name){alert("Please enter your name!");return;}
+document.getElementById("register").style.display="none";
+document.getElementById("game").style.display="block";
+showQuestion();
+}
+function showQuestion(){
+answered=false;
+let c=cases[index];
+document.getElementById("progress").textContent="CASE "+(index+1)+" OF "+cases.length;
+document.getElementById("question").textContent=c.q;
+document.getElementById("clue").textContent="🔎 Clue: "+c.c;
+document.getElementById("feedback").textContent="";
+document.getElementById("next").style.display="none";
+let box=document.getElementById("options");
+box.innerHTML="";
+c.o.forEach((option,i)=>{
+let b=document.createElement("button");
+b.className="option";
+b.textContent=String.fromCharCode(65+i)+". "+option;
+b.onclick=()=>answer(i);
+box.appendChild(b);
+});
+}
+function answer(i){
+if(answered)return;
+answered=true;
+let c=cases[index];
+let correct=i===c.a;
+if(correct)score+=10;
+document.getElementById("score").textContent=score;
+document.getElementById("feedback").textContent=(correct?"✅ Correct! +10 points. ":"❌ Not quite. ")+c.e;
+document.querySelectorAll(".option").forEach(b=>b.disabled=true);
+document.getElementById("next").style.display="block";
+}
+function nextQuestion(){
+index++;
+if(index<cases.length){showQuestion();return;}
+document.getElementById("game").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("finalName").textContent="Detective: "+name;
+document.getElementById("finalScore").textContent=score+" / 50 points";
+}
+</script>
+</body>
+</html>

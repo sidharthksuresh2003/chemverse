@@ -121,6 +121,19 @@ h1 {
     margin-top: 10px;
     cursor: pointer;
 }
+
+#musicBtn {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #65e6c4;
+    border-radius: 12px;
+    background: #263750;
+    color: #65e6c4;
+    font-size: 14px;
+    font-weight: bold;
+    margin-top: 12px;
+    cursor: pointer;
+}
 </style>
 </head>
 
@@ -145,10 +158,42 @@ h1 {
     <p id="feedback"></p>
 
     <button id="startBtn" onclick="playClick();startGame()">START GAME</button>
+
+    <button id="musicBtn" onclick="toggleMusic()">🔊 MUSIC ON</button>
+
     <p class="small">Answer as many questions as you can in 30 seconds!</p>
 </div>
 
+<audio id="bgMusic" loop preload="auto">
+    <source src="periodic%20table%20bgm.mp3" type="audio/mpeg">
+</audio>
+
 <script>
+
+// BACKGROUND MUSIC
+
+const bgMusic = document.getElementById("bgMusic");
+let musicOn = true;
+
+function startMusic() {
+    if (!musicOn) return;
+
+    bgMusic.play().catch(() => {});
+}
+
+function toggleMusic() {
+    musicOn = !musicOn;
+
+    const btn = document.getElementById("musicBtn");
+
+    if (musicOn) {
+        startMusic();
+        btn.textContent = "🔊 MUSIC ON";
+    } else {
+        bgMusic.pause();
+        btn.textContent = "🔇 MUSIC OFF";
+    }
+}
 
 // SOUND EFFECTS
 
@@ -249,6 +294,8 @@ function startGame() {
     time = 30;
     questionNumber = 0;
     playing = true;
+
+    startMusic();
 
     document.getElementById("score").textContent = score;
     document.getElementById("time").textContent = time;

@@ -1,92 +1,252 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHEMVERSE - Home</title>
+<title>CHEMVERSE | Chemistry Gaming Universe</title>
 
 <style>
 * {
-  box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
 body {
-  margin: 0;
-  background: #101827;
-  color: white;
-  font-family: Arial, sans-serif;
-  text-align: center;
+    min-height: 100vh;
+    font-family: Arial, sans-serif;
+    color: white;
+    background:
+        radial-gradient(circle at 15% 20%, #142b50 0%, transparent 35%),
+        radial-gradient(circle at 85% 75%, #32134d 0%, transparent 35%),
+        #070b18;
+    overflow-x: hidden;
 }
 
 header {
-  padding: 55px 15px 35px;
-  background: #172b40;
+    padding: 22px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid #263653;
+    background: rgba(8, 15, 32, 0.75);
 }
 
-h1 {
-  font-size: 42px;
-  color: #36d9ff;
-  margin: 0 0 12px;
+.logo {
+    font-size: 25px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #65e6ff;
+    text-shadow: 0 0 15px #00bfff;
 }
 
-header p {
-  color: #b8c9da;
+.logo span {
+    color: #b68cff;
 }
 
-.container {
-  max-width: 500px;
-  margin: 35px auto;
-  padding: 15px;
+.header-tag {
+    color: #aabbd4;
+    font-size: 12px;
+    letter-spacing: 2px;
 }
 
-.game {
-  background: #1c3048;
-  padding: 25px;
-  margin: 22px 0;
-  border-radius: 16px;
-  border: 1px solid #34516d;
+.hero {
+    text-align: center;
+    padding: 65px 20px 45px;
 }
 
-.game h2 {
-  margin-top: 0;
+.hero-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+    filter: drop-shadow(0 0 15px #00cfff);
 }
 
-.game p {
-  color: #bdcddd;
+.hero h1 {
+    font-size: clamp(38px, 8vw, 68px);
+    font-weight: 900;
+    letter-spacing: 3px;
+    background: linear-gradient(90deg, #65e6ff, #b68cff, #ff70c8);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
 
-a {
-  display: block;
-  background: #00a8ff;
-  color: white;
-  text-decoration: none;
-  padding: 14px;
-  border-radius: 9px;
-  font-weight: bold;
-  margin-top: 18px;
+.hero p {
+    margin-top: 14px;
+    color: #aabbd4;
+    font-size: 15px;
+    letter-spacing: 2px;
 }
 
-a:hover {
-  background: #0086cc;
+.hero-line {
+    width: 100px;
+    height: 3px;
+    background: linear-gradient(90deg, #00d5ff, #b66cff);
+    margin: 25px auto 0;
+    border-radius: 10px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 22px;
+    letter-spacing: 3px;
+    margin: 15px 0 30px;
+}
+
+.games {
+    width: 90%;
+    max-width: 1100px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 24px;
+    padding-bottom: 65px;
+}
+
+.game-card {
+    position: relative;
+    background: linear-gradient(145deg, #17243c, #10172b);
+    border: 1px solid #344766;
+    border-radius: 20px;
+    padding: 28px 22px;
+    text-align: center;
+    transition: 0.3s;
+    overflow: hidden;
+}
+
+.game-card:hover {
+    transform: translateY(-8px);
+    border-color: #65e6ff;
+    box-shadow: 0 10px 35px rgba(0, 200, 255, 0.15);
+}
+
+.game-icon {
+    font-size: 55px;
+    margin-bottom: 18px;
+}
+
+.game-card h2 {
+    font-size: 21px;
+    margin-bottom: 12px;
+    color: #ffffff;
+}
+
+.game-card p {
+    color: #aabbd4;
+    font-size: 13px;
+    line-height: 1.6;
+    min-height: 62px;
+}
+
+.level-tag {
+    display: inline-block;
+    margin: 15px 0;
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 11px;
+    color: #65e6ff;
+    background: rgba(0, 200, 255, 0.1);
+    border: 1px solid #28617b;
+}
+
+.play-btn {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    margin-top: 10px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: #07101e;
+    background: linear-gradient(90deg, #65e6ff, #9b8cff);
+    font-weight: 900;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.play-btn:hover {
+    filter: brightness(1.2);
+    transform: scale(1.03);
+}
+
+.bond-card {
+    border-color: #a66cff;
+    box-shadow: 0 0 25px rgba(166, 108, 255, 0.12);
+}
+
+.bond-card .level-tag {
+    color: #d5a6ff;
+    border-color: #8050bd;
+    background: rgba(166, 108, 255, 0.12);
+}
+
+.bond-card .play-btn {
+    background: linear-gradient(90deg, #b68cff, #ff78c8);
 }
 
 footer {
-  color: #8095aa;
-  padding: 25px;
+    text-align: center;
+    padding: 25px 15px;
+    border-top: 1px solid #263653;
+    color: #71829d;
+    font-size: 12px;
+    line-height: 2;
 }
 
-.music-btn {
-  position: fixed;
-  bottom: 20px;
-  right: 20px;
-  padding: 12px 18px;
-  border-radius: 30px;
-  background: #00e5ff;
-  color: #101827;
-  border: none;
-  font-weight: bold;
-  cursor: pointer;
-  z-index: 999;
+footer strong {
+    color: #65e6ff;
+}
+
+/* SMALL AUDIO ICONS */
+.audio-controls {
+    position: fixed;
+    right: 16px;
+    bottom: 18px;
+    display: flex;
+    gap: 9px;
+    z-index: 999;
+}
+
+.audio-btn {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #526b9b;
+    background: rgba(16, 27, 53, 0.95);
+    color: #65e6ff;
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 0 12px rgba(101, 230, 255, 0.12);
+    transition: 0.2s;
+}
+
+.audio-btn.active {
+    border-color: #65e6ff;
+    box-shadow: 0 0 13px rgba(101, 230, 255, 0.3);
+}
+
+.audio-btn:active {
+    transform: scale(0.88);
+}
+
+@media(max-width: 600px) {
+    header {
+        padding: 18px 5%;
+    }
+
+    .header-tag {
+        font-size: 9px;
+    }
+
+    .hero {
+        padding-top: 50px;
+    }
+
+    .games {
+        width: 88%;
+    }
 }
 </style>
 </head>
@@ -94,54 +254,198 @@ footer {
 <body>
 
 <header>
-<h1>🧪 CHEMVERSE</h1>
-<p>Explore • Play • Learn Chemistry</p>
+    <div class="logo">🧪 CHEM<span>VERSE</span></div>
+    <div class="header-tag">GAMING UNIVERSE</div>
 </header>
 
-<div class="container">
+<section class="hero">
+    <div class="hero-icon">⚛️</div>
+    <h1>CHEMVERSE</h1>
+    <p>EXPLORE • PLAY • LEARN CHEMISTRY</p>
+    <div class="hero-line"></div>
+</section>
 
-<h2>CHOOSE YOUR GAME</h2>
+<h2 class="section-title">CHOOSE YOUR GAME</h2>
 
-<div class="game">
-<h2>🔍 Chemical Detective</h2>
-<p>Solve chemistry mysteries and test your knowledge.</p>
-<a href="chemical-detective.html">PLAY GAME</a>
-</div>
+<section class="games">
 
-<div class="game">
-<h2>⚛️ Periodic Table</h2>
-<p>Explore elements and challenge yourself.</p>
-<a href="Periodic%20table%20sidharth.html">PLAY GAME</a>
-</div>
+    <div class="game-card">
+        <div class="game-icon">🔍</div>
+        <h2>Chemical Detective</h2>
+        <p>
+            Solve chemistry mysteries,
+            investigate clues and test
+            your scientific knowledge.
+        </p>
+        <div class="level-tag">MYSTERY CHALLENGE</div>
+        <a class="play-btn" href="chemical-detective.html">
+            PLAY GAME →
+        </a>
+    </div>
 
-</div>
+    <div class="game-card">
+        <div class="game-icon">⚛️</div>
+        <h2>Periodic Table Challenge</h2>
+        <p>
+            Explore chemical elements,
+            identify symbols and challenge
+            your periodic table knowledge.
+        </p>
+        <div class="level-tag">ELEMENT CHALLENGE</div>
+        <a class="play-btn" href="periodic-table.html">
+            PLAY GAME →
+        </a>
+    </div>
 
-<footer>CHEMVERSE © 2026</footer>
+    <div class="game-card bond-card">
+        <div class="game-icon">🧬</div>
+        <h2>BOND MASTER</h2>
+        <p>
+            Build molecules, connect atoms
+            and master 50 exciting
+            chemistry challenges.
+        </p>
+        <div class="level-tag">50 LEVELS • EXPERT MODE</div>
+        <a class="play-btn" href="bond-start.html">
+            PLAY GAME →
+        </a>
+    </div>
 
+</section>
+
+<footer>
+    <strong>🧪 CHEMVERSE</strong><br>
+    A Chemistry Gaming Universe<br>
+    © 2026 CHEMVERSE. All Rights Reserved.
+</footer>
+
+<!-- BACKGROUND MUSIC -->
 <audio id="bgMusic" loop>
-  <source src="the_measured_outcome.mp3" type="audio/mpeg">
+    <source src="the_measured_outcome.mp3" type="audio/mpeg">
 </audio>
 
-<button class="music-btn" id="musicBtn" onclick="toggleMusic()">
-🎵 Play Music
-</button>
+<!-- AUDIO BUTTONS -->
+<div class="audio-controls">
+
+    <button class="audio-btn"
+        id="musicBtn"
+        title="Music ON/OFF"
+        aria-label="Toggle music"
+        onclick="toggleMusic()">
+        🎵
+    </button>
+
+    <button class="audio-btn active"
+        id="touchBtn"
+        title="Touch Sound ON/OFF"
+        aria-label="Toggle touch sound"
+        onclick="toggleTouch()">
+        🔊
+    </button>
+
+</div>
 
 <script>
 const music = document.getElementById("bgMusic");
-const btn = document.getElementById("musicBtn");
+const musicBtn = document.getElementById("musicBtn");
+const touchBtn = document.getElementById("touchBtn");
 
+let musicOn = false;
+let touchOn = true;
+
+/* MUSIC */
 function toggleMusic() {
-  if (music.paused) {
-    music.play().then(() => {
-      btn.innerHTML = "🔇 Stop Music";
-    }).catch(() => {
-      alert("Music play cheyyan veendum try cheyyu.");
-    });
-  } else {
-    music.pause();
-    btn.innerHTML = "🎵 Play Music";
-  }
+
+    if (!musicOn) {
+
+        music.play().then(() => {
+            musicOn = true;
+            musicBtn.innerHTML = "🎶";
+            musicBtn.classList.add("active");
+        }).catch(() => {
+            alert("Music play cheyyan veendum try cheyyu.");
+        });
+
+    } else {
+
+        music.pause();
+        musicOn = false;
+        musicBtn.innerHTML = "🎵";
+        musicBtn.classList.remove("active");
+
+    }
 }
+
+/* TOUCH SOUND */
+let audioContext;
+
+function playTouchSound() {
+
+    if (!touchOn) return;
+
+    try {
+
+        if (!audioContext) {
+            audioContext = new (window.AudioContext ||
+                window.webkitAudioContext)();
+        }
+
+        if (audioContext.state === "suspended") {
+            audioContext.resume();
+        }
+
+        const oscillator = audioContext.createOscillator();
+        const gain = audioContext.createGain();
+
+        oscillator.type = "sine";
+
+        oscillator.frequency.setValueAtTime(
+            650, audioContext.currentTime
+        );
+
+        oscillator.frequency.exponentialRampToValueAtTime(
+            350, audioContext.currentTime + 0.07
+        );
+
+        gain.gain.setValueAtTime(
+            0.12, audioContext.currentTime
+        );
+
+        gain.gain.exponentialRampToValueAtTime(
+            0.001, audioContext.currentTime + 0.09
+        );
+
+        oscillator.connect(gain);
+        gain.connect(audioContext.destination);
+
+        oscillator.start();
+        oscillator.stop(audioContext.currentTime + 0.1);
+
+    } catch (error) {
+        console.log("Touch sound unavailable");
+    }
+}
+
+/* TOUCH SOUND ON/OFF */
+function toggleTouch() {
+
+    touchOn = !touchOn;
+
+    if (touchOn) {
+        touchBtn.innerHTML = "🔊";
+        touchBtn.classList.add("active");
+        playTouchSound();
+    } else {
+        touchBtn.innerHTML = "🔇";
+        touchBtn.classList.remove("active");
+    }
+}
+
+/* CLICK SOUND FOR GAME BUTTONS */
+document.querySelectorAll(".game-card a").forEach(link => {
+    link.addEventListener("click", playTouchSound);
+});
+
 </script>
 
 </body>

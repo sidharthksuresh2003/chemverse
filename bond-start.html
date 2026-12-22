@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#071426">
+<title>BOND MASTER | Player Registration</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;padding:22px;background:radial-gradient(circle at 50% 0%,#1c4566,#0b1c32 48%,#050d1a);font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#eff7ff}
+.card{width:min(100%,460px);padding:30px 24px;border:1px solid #2b5870;border-radius:26px;background:linear-gradient(145deg,#102b45,#0b192c);box-shadow:0 22px 70px #0008;text-align:center}
+.logo{width:66px;height:66px;margin:0 auto 14px;display:grid;place-items:center;border-radius:20px;background:linear-gradient(135deg,#42e8e0,#a78bfa);color:#071426;font-size:36px}
+.kicker{color:#42e8e0;font-size:12px;font-weight:900;letter-spacing:.16em}
+h1{font-size:clamp(30px,8vw,42px);margin:8px 0 6px}
+p{color:#a9bfd3;line-height:1.6;margin:8px 0 24px}
+label{display:block;text-align:left;font-size:13px;font-weight:800;margin-bottom:8px;color:#d9e8f5}
+input{width:100%;padding:15px 14px;border:1px solid #35536c;border-radius:13px;background:#07182a;color:#fff;font:inherit;outline:none}
+input:focus{border-color:#42e8e0;box-shadow:0 0 0 3px #42e8e022}
+button{width:100%;margin-top:16px;padding:15px;border:0;border-radius:13px;background:linear-gradient(100deg,#42e8e0,#a78bfa);color:#071426;font-size:16px;font-weight:900;cursor:pointer}
+.note{font-size:12px;margin-top:18px;color:#809bb4}
+.error{min-height:20px;color:#ff8da0;font-size:13px;margin-top:8px}
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="logo">⚛</div>
+  <div class="kicker">CHEMVERSE • MOLECULE LAB</div>
+  <h1>BOND MASTER</h1>
+  <p>Welcome, future molecule master! Enter your name before starting the 50-level challenge.</p>
+  <form id="registerForm">
+    <label for="playerName">YOUR PLAYER NAME</label>
+    <input id="playerName" name="playerName" type="text" maxlength="20" autocomplete="nickname" placeholder="Enter your name" required>
+    <div class="error" id="error" aria-live="polite"></div>
+    <button type="submit">START GAME&nbsp; →</button>
+  </form>
+  <div class="note">50 MOLECULE CHALLENGES • SOUND & MUSIC</div>
+</main>
+<script>
+const form=document.getElementById("registerForm");
+const input=document.getElementById("playerName");
+const error=document.getElementById("error");
+const saved=localStorage.getItem("chemversePlayerName");
+if(saved) input.value=saved;
+form.addEventListener("submit",function(event){
+  event.preventDefault();
+  const name=input.value.trim();
+  if(!name){error.textContent="Please enter your name to continue.";input.focus();return;}
+  localStorage.setItem("chemversePlayerName",name);
+  window.location.href="bond-master.html";
+});
+</script>
+</body>
+</html>

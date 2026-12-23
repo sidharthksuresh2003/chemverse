@@ -1,423 +1,330 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHEMVERSE - Periodic Table Challenge</title>
-
+<meta name="theme-color" content="#080d1d">
+<title>CHEMVERSE | Periodic Table Challenge</title>
 <style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    min-height: 100vh;
-    background: linear-gradient(135deg, #10172a, #243b55);
-    color: white;
-    font-family: Arial, sans-serif;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 15px;
-}
-
-.game {
-    width: 100%;
-    max-width: 420px;
-    text-align: center;
-    background: #18243a;
-    padding: 25px 18px;
-    border-radius: 22px;
-    box-shadow: 0 10px 35px #0006;
-}
-
-h1 {
-    font-size: 25px;
-    color: #65e6c4;
-    margin-bottom: 5px;
-}
-
-.subtitle, .small {
-    color: #aab8ca;
-    font-size: 13px;
-}
-
-.stats {
-    display: flex;
-    justify-content: space-around;
-    background: #263750;
-    padding: 15px;
-    border-radius: 12px;
-    margin: 22px 0;
-    font-weight: bold;
-}
-
-.stats span {
-    color: #65e6c4;
-    display: block;
-    font-size: 22px;
-    margin-top: 5px;
-}
-
-.question-box {
-    background: #263750;
-    padding: 22px 10px;
-    border-radius: 15px;
-}
-
-#level {
-    color: #65e6c4;
-    font-size: 12px;
-    letter-spacing: 2px;
-}
-
-#question {
-    font-size: 32px;
-    margin: 15px 0;
-}
-
-#instruction {
-    color: #bdc9d9;
-    font-size: 14px;
-}
-
-.options {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 12px;
-    margin-top: 20px;
-}
-
-.options button {
-    background: #344967;
-    color: white;
-    border: 2px solid transparent;
-    padding: 17px 8px;
-    border-radius: 12px;
-    font-size: 17px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.options button:disabled {
-    opacity: 0.8;
-}
-
-#feedback {
-    min-height: 25px;
-    font-weight: bold;
-}
-
-#startBtn {
-    width: 100%;
-    padding: 16px;
-    border: none;
-    border-radius: 12px;
-    background: #65e6c4;
-    color: #102033;
-    font-size: 17px;
-    font-weight: bold;
-    margin-top: 10px;
-    cursor: pointer;
-}
-
-#musicBtn {
-    width: 100%;
-    padding: 12px;
-    border: 1px solid #65e6c4;
-    border-radius: 12px;
-    background: #263750;
-    color: #65e6c4;
-    font-size: 14px;
-    font-weight: bold;
-    margin-top: 12px;
-    cursor: pointer;
-}
+:root{--bg:#080d1d;--panel:#111a31;--panel2:#172440;--cyan:#5ee7f7;--blue:#668cff;--purple:#a78bfa;--text:#eef5ff;--muted:#9aabc8;--green:#56e3a1;--red:#ff7188;--gold:#ffd36b}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 20% 0%,#1c3560 0%,transparent 42%),radial-gradient(ellipse at 90% 90%,#271b55 0%,transparent 38%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;padding:20px}
+button{font:inherit;cursor:pointer}
+.app{max-width:900px;margin:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+.brand{font-size:clamp(21px,5vw,30px);font-weight:900;letter-spacing:2px;background:linear-gradient(90deg,var(--cyan),#fff,var(--purple));-webkit-background-clip:text;color:transparent}
+.brand small{display:block;font-size:10px;letter-spacing:4px;color:var(--muted);-webkit-text-fill-color:var(--muted)}
+.audio{display:flex;gap:9px}
+.audio button{width:38px;height:38px;border-radius:50%;border:1px solid #3d5a85;background:#14233e;color:var(--cyan);font-size:16px;box-shadow:0 0 15px #5ee7f722}
+.panel{background:linear-gradient(145deg,#14213bdf,#0e172bdc);border:1px solid #33496d;border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 18px 55px #0006;backdrop-filter:blur(10px)}
+.hero{text-align:center;padding:35px 15px}
+h1{font-size:clamp(28px,7vw,48px);margin:0 0 10px;line-height:1.1}
+.grad{background:linear-gradient(90deg,var(--cyan),var(--purple));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--muted);line-height:1.6}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:20px 0}
+.stat{background:#0b1428;border:1px solid #283c60;border-radius:14px;padding:13px;text-align:center}
+.stat strong{display:block;font-size:22px;color:var(--cyan)}
+.stat span{font-size:10px;letter-spacing:1.5px;color:var(--muted)}
+.primary,.secondary{border:0;border-radius:13px;padding:13px 20px;font-weight:800;letter-spacing:.5px}
+.primary{background:linear-gradient(100deg,#39cde4,#7a8cff);color:#071321;box-shadow:0 7px 22px #4edff333}
+.secondary{background:#1b2b49;color:var(--text);border:1px solid #3b5279}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:18px}
+.hidden{display:none!important}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:15px}
+.section-head h2{margin:0;font-size:22px}
+.level-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:9px}
+.level{min-height:67px;border:1px solid #33496d;background:#101c33;border-radius:13px;color:var(--text);padding:8px 3px}
+.level b{display:block;font-size:17px}
+.level small{font-size:10px;color:var(--muted)}
+.level.unlocked{border-color:#3d7290}
+.level.done{background:#183b3a;border-color:#3c9d83}
+.level:disabled{opacity:.38;cursor:not-allowed}
+.progressline{height:8px;border-radius:10px;background:#263653;overflow:hidden;margin:12px 0 20px}
+.progressline span{display:block;height:100%;background:linear-gradient(90deg,var(--cyan),var(--purple));width:0%;transition:width .3s}
+.meta{display:flex;justify-content:space-between;color:var(--muted);font-size:13px;gap:10px}
+.question{font-size:clamp(20px,4vw,27px);font-weight:800;line-height:1.35;margin:25px 0;text-align:center}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.option{min-height:58px;padding:12px;border-radius:13px;border:1px solid #3a5077;background:#14213b;color:var(--text);font-weight:700;text-align:left}
+.option:active{transform:scale(.985)}
+.option.correct{border-color:var(--green);background:#123b35}
+.option.wrong{border-color:var(--red);background:#401d31}
+.option:disabled{cursor:default}
+.feedback{min-height:28px;text-align:center;margin:17px 0 0;font-weight:700}
+.feedback.good{color:var(--green)}.feedback.bad{color:var(--red)}
+.bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;flex-wrap:wrap}
+.timer{color:var(--gold);font-weight:900}
+.result{text-align:center}
+.stars{font-size:35px;letter-spacing:5px;color:var(--gold);margin:14px}
+.note{font-size:13px;color:var(--muted);line-height:1.6}
+@media(max-width:520px){body{padding:12px}.level-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}.level{min-height:60px}.options{grid-template-columns:1fr}.top{margin-bottom:12px}.panel{border-radius:18px}}
 </style>
 </head>
-
 <body>
+<div class="app">
+<header class="top">
+ <div class="brand">CHEMVERSE<small>PERIODIC TABLE CHALLENGE</small></div>
+ <div class="audio">
+  <button id="musicBtn" aria-label="Toggle music" title="Music">♫</button>
+  <button id="soundBtn" aria-label="Toggle sound effects" title="Sound effects">🔊</button>
+ </div>
+</header>
 
-<div class="game">
-    <h1>⚛️ Periodic Table Challenge</h1>
-    <p class="subtitle">CHEMVERSE | Test your Chemistry knowledge!</p>
+<section id="home" class="panel hero">
+ <h1><span class="grad">PERIODIC TABLE</span><br>CHALLENGE</h1>
+ <p class="sub">50 levels · 250 questions · One chemistry universe.<br>Unlock every level and become the Element Master.</p>
+ <div class="stats">
+  <div class="stat"><strong id="homeLevel">1/50</strong><span>UNLOCKED</span></div>
+  <div class="stat"><strong id="homeStars">0/150</strong><span>TOTAL STARS</span></div>
+  <div class="stat"><strong id="homeDone">0</strong><span>COMPLETED</span></div>
+ </div>
+ <div class="actions">
+  <button class="primary" id="continueBtn">START CHALLENGE</button>
+  <button class="secondary" id="levelsBtn">SELECT LEVEL</button>
+  <button class="secondary" id="resetBtn">RESET PROGRESS</button>
+ </div>
+ <p class="note">Tip: Music begins after you press Start, because mobile browsers block automatic audio.</p>
+</section>
 
-    <div class="stats">
-        <div>🏆 Score <span id="score">0</span></div>
-        <div>⏳ Time <span id="time">30</span>s</div>
-    </div>
+<section id="levels" class="panel hidden">
+ <div class="section-head"><h2>SELECT YOUR LEVEL</h2><button class="secondary" id="homeBtn">← HOME</button></div>
+ <p class="note">Complete a level to unlock the next one. You can replay any unlocked level.</p>
+ <div class="level-grid" id="levelGrid"></div>
+</section>
 
-    <div class="question-box">
-        <p id="level">QUESTION 1</p>
-        <h2 id="question">Ready?</h2>
-        <p id="instruction">Press Start to play</p>
-    </div>
+<section id="game" class="panel hidden">
+ <div class="meta"><span id="levelLabel">LEVEL 01</span><span id="questionLabel">QUESTION 1/5</span><span class="timer" id="timer">30s</span></div>
+ <div class="progressline"><span id="progress"></span></div>
+ <div class="question" id="question">Question appears here</div>
+ <div class="options" id="options"></div>
+ <div class="feedback" id="feedback" aria-live="polite"></div>
+ <div class="bottom"><span class="note" id="scoreLabel">SCORE: 0</span><button class="secondary hidden" id="nextBtn">NEXT QUESTION →</button></div>
+</section>
 
-    <div id="options" class="options"></div>
-    <p id="feedback"></p>
-
-    <button id="startBtn" onclick="playClick();startGame()">START GAME</button>
-
-    <button id="musicBtn" onclick="toggleMusic()">🔊 MUSIC ON</button>
-
-    <p class="small">Answer as many questions as you can in 30 seconds!</p>
+<section id="result" class="panel result hidden">
+ <h1 class="grad" id="resultTitle">LEVEL COMPLETE</h1>
+ <div class="stars" id="resultStars">★★★</div>
+ <h2 id="resultScore">5 / 5 correct</h2>
+ <p class="sub" id="resultMessage"></p>
+ <div class="actions">
+  <button class="primary" id="nextLevelBtn">NEXT LEVEL</button>
+  <button class="secondary" id="replayBtn">REPLAY</button>
+  <button class="secondary" id="resultLevelsBtn">LEVEL SELECT</button>
+  <button class="secondary" id="resultHomeBtn">HOME</button>
+ </div>
+</section>
 </div>
 
-<audio id="bgMusic" loop preload="auto">
-    <source src="periodic%20table%20bgm.mp3" type="audio/mpeg">
-</audio>
-
+<audio id="bgMusic" src="periodic%20table%20bgm.mp3" loop preload="none"></audio>
 <script>
-
-// BACKGROUND MUSIC
-
-const bgMusic = document.getElementById("bgMusic");
-let musicOn = true;
-
-function startMusic() {
-    if (!musicOn) return;
-    bgMusic.play().catch(() => {});
-}
-
-function toggleMusic() {
-    musicOn = !musicOn;
-
-    const btn = document.getElementById("musicBtn");
-
-    if (musicOn) {
-        startMusic();
-        btn.textContent = "🔊 MUSIC ON";
-    } else {
-        bgMusic.pause();
-        btn.textContent = "🔇 MUSIC OFF";
-    }
-}
-
-// SOUND EFFECTS
-
-let audioContext;
-
-function playTone(frequency, duration, type="sine", volume=0.08) {
-    try {
-        if (!audioContext) {
-            audioContext = new (window.AudioContext || window.webkitAudioContext)();
-        }
-
-        if (audioContext.state === "suspended") {
-            audioContext.resume();
-        }
-
-        const oscillator = audioContext.createOscillator();
-        const gain = audioContext.createGain();
-
-        oscillator.connect(gain);
-        gain.connect(audioContext.destination);
-
-        oscillator.type = type;
-        oscillator.frequency.value = frequency;
-
-        gain.gain.setValueAtTime(volume, audioContext.currentTime);
-        gain.gain.exponentialRampToValueAtTime(
-            0.001,
-            audioContext.currentTime + duration
-        );
-
-        oscillator.start();
-        oscillator.stop(audioContext.currentTime + duration);
-
-    } catch(e) {}
-}
-
-function playClick() {
-    playTone(650, 0.08, "sine", 0.06);
-}
-
-function playCorrect() {
-    playTone(850, 0.12, "sine", 0.08);
-    setTimeout(() => playTone(1100, 0.16, "sine", 0.08), 100);
-}
-
-function playWrong() {
-    playTone(220, 0.2, "triangle", 0.07);
-}
-
-// GAME DATA
-
+"use strict";
+const $ = id => document.getElementById(id);
+const screens = ["home","levels","game","result"];
+function showScreen(name){screens.forEach(s=>$(s).classList.toggle("hidden",s!==name));}
 const elements = [
-    {name:"Hydrogen",symbol:"H"},
-    {name:"Helium",symbol:"He"},
-    {name:"Lithium",symbol:"Li"},
-    {name:"Beryllium",symbol:"Be"},
-    {name:"Boron",symbol:"B"},
-    {name:"Carbon",symbol:"C"},
-    {name:"Nitrogen",symbol:"N"},
-    {name:"Oxygen",symbol:"O"},
-    {name:"Fluorine",symbol:"F"},
-    {name:"Neon",symbol:"Ne"},
-    {name:"Sodium",symbol:"Na"},
-    {name:"Magnesium",symbol:"Mg"},
-    {name:"Aluminium",symbol:"Al"},
-    {name:"Silicon",symbol:"Si"},
-    {name:"Phosphorus",symbol:"P"},
-    {name:"Sulfur",symbol:"S"},
-    {name:"Chlorine",symbol:"Cl"},
-    {name:"Argon",symbol:"Ar"},
-    {name:"Potassium",symbol:"K"},
-    {name:"Calcium",symbol:"Ca"},
-    {name:"Iron",symbol:"Fe"},
-    {name:"Copper",symbol:"Cu"},
-    {name:"Zinc",symbol:"Zn"},
-    {name:"Silver",symbol:"Ag"},
-    {name:"Gold",symbol:"Au"},
-    {name:"Mercury",symbol:"Hg"},
-    {name:"Lead",symbol:"Pb"},
-    {name:"Tin",symbol:"Sn"},
-    {name:"Iodine",symbol:"I"},
-    {name:"Bromine",symbol:"Br"}
+["Hydrogen","H",1,1,1,"nonmetal"],["Helium","He",2,18,1,"noble gas"],["Lithium","Li",3,1,2,"alkali metal"],["Beryllium","Be",4,2,2,"alkaline earth metal"],["Boron","B",5,13,2,"metalloid"],["Carbon","C",6,14,2,"nonmetal"],["Nitrogen","N",7,15,2,"nonmetal"],["Oxygen","O",8,16,2,"nonmetal"],["Fluorine","F",9,17,2,"halogen"],["Neon","Ne",10,18,2,"noble gas"],
+["Sodium","Na",11,1,3,"alkali metal"],["Magnesium","Mg",12,2,3,"alkaline earth metal"],["Aluminium","Al",13,13,3,"post-transition metal"],["Silicon","Si",14,14,3,"metalloid"],["Phosphorus","P",15,15,3,"nonmetal"],["Sulfur","S",16,16,3,"nonmetal"],["Chlorine","Cl",17,17,3,"halogen"],["Argon","Ar",18,18,3,"noble gas"],
+["Potassium","K",19,1,4,"alkali metal"],["Calcium","Ca",20,2,4,"alkaline earth metal"],["Scandium","Sc",21,3,4,"transition metal"],["Titanium","Ti",22,4,4,"transition metal"],["Vanadium","V",23,5,4,"transition metal"],["Chromium","Cr",24,6,4,"transition metal"],["Manganese","Mn",25,7,4,"transition metal"],["Iron","Fe",26,8,4,"transition metal"],["Cobalt","Co",27,9,4,"transition metal"],["Nickel","Ni",28,10,4,"transition metal"],["Copper","Cu",29,11,4,"transition metal"],["Zinc","Zn",30,12,4,"transition metal"],
+["Gallium","Ga",31,13,4,"post-transition metal"],["Germanium","Ge",32,14,4,"metalloid"],["Arsenic","As",33,15,4,"metalloid"],["Selenium","Se",34,16,4,"nonmetal"],["Bromine","Br",35,17,4,"halogen"],["Krypton","Kr",36,18,4,"noble gas"],
+["Rubidium","Rb",37,1,5,"alkali metal"],["Strontium","Sr",38,2,5,"alkaline earth metal"],["Silver","Ag",47,11,5,"transition metal"],["Tin","Sn",50,14,5,"post-transition metal"],["Iodine","I",53,17,5,"halogen"],["Xenon","Xe",54,18,5,"noble gas"],["Caesium","Cs",55,1,6,"alkali metal"],["Barium","Ba",56,2,6,"alkaline earth metal"],["Gold","Au",79,11,6,"transition metal"],["Mercury","Hg",80,12,6,"transition metal"],["Lead","Pb",82,14,6,"post-transition metal"],["Radon","Rn",86,18,6,"noble gas"],["Francium","Fr",87,1,7,"alkali metal"],["Radium","Ra",88,2,7,"alkaline earth metal"],["Uranium","U",92,"Actinide",7,"actinide"]
 ];
-
-let score = 0;
-let time = 30;
-let questionNumber = 0;
-let timer;
-let questionTimeout;
-let correctAnswer = "";
-let playing = false;
-
-function startGame() {
-    clearInterval(timer);
-    clearTimeout(questionTimeout);
-
-    score = 0;
-    time = 30;
-    questionNumber = 0;
-    playing = true;
-
-    startMusic();
-
-    document.getElementById("score").textContent = score;
-    document.getElementById("time").textContent = time;
-    document.getElementById("startBtn").style.display = "none";
-    document.getElementById("feedback").textContent = "";
-
-    nextQuestion();
-
-    timer = setInterval(() => {
-        time--;
-        document.getElementById("time").textContent = time;
-
-        if (time <= 0) endGame();
-    }, 1000);
+// Fix the final data row's group value to a displayable string.
+elements[elements.length-1][3] = "Actinide";
+const expert = [
+[
+["Which element has the greatest first ionization energy among these?","He",["He","Li","Na","K"],"Helium has a very stable, compact 1s² electron configuration."],
+["Which species is isoelectronic with neon?","O²⁻",["O²⁻","Na","Mg⁺","F"],"O²⁻ has 10 electrons, the same number as neon."],
+["What is the ground-state shorthand configuration of chromium?","[Ar] 3d⁵ 4s¹",["[Ar] 3d⁵ 4s¹","[Ar] 3d⁴ 4s²","[Ar] 3d⁶","[Ne] 3s² 3p⁶"],"Chromium is an exception; a half-filled 3d subshell is especially stable."],
+["Across a period from left to right, effective nuclear charge generally…","Increases",["Increases","Decreases","Remains constant","Becomes zero"],"Nuclear charge rises while shielding does not increase as much."],
+["Which element is the most electronegative on the Pauling scale?","Fluorine",["Fluorine","Oxygen","Chlorine","Nitrogen"],"Fluorine is the most electronegative element."]
+],
+[
+["Which ion has the largest radius among the isoelectronic species O²⁻, F⁻, Na⁺ and Mg²⁺?","O²⁻",["O²⁻","F⁻","Na⁺","Mg²⁺"],"With the same electron count, the species with the fewest protons is largest."],
+["What is the correct ground-state shorthand configuration of copper?","[Ar] 3d¹⁰ 4s¹",["[Ar] 3d¹⁰ 4s¹","[Ar] 3d⁹ 4s²","[Ar] 3d⁸ 4s³","[Ne] 3s² 3p⁹"],"Copper has a filled 3d subshell in its ground state."],
+["Which subshell is filled immediately after 4s in the usual Aufbau sequence?","3d",["3d","4p","4d","5s"],"The 3d subshell follows 4s in the usual filling sequence."],
+["Which element commonly shows the +3 oxidation state and has configuration [Ar] 3d⁵ 4s² as a neutral atom?","Manganese",["Manganese","Calcium","Neon","Fluorine"],"Manganese has [Ar] 3d⁵ 4s² and commonly forms Mn²⁺ and Mn⁴⁺; +3 also occurs."],
+["Which pair represents an element and its most common monatomic ion with the same electron count?","Na and Na⁺",["Na and Na⁺","Cl and Cl⁻","Mg and Mg²⁺","All of these"],"Each listed atom/ion pair differs in electron count by the charge; none are the same. Choose the correct answer: none." ]
+],
+[
+["Which element has the electron configuration [Ne] 3s² 3p⁵?","Chlorine",["Chlorine","Sulfur","Argon","Phosphorus"],"There are 7 valence electrons in the third shell: 3s²3p⁵."],
+["Which trend generally explains why atomic radius decreases across a period?","Increasing effective nuclear charge",["Increasing effective nuclear charge","Increasing number of occupied shells","Decreasing proton number","Increasing shielding by new shells"],"Electrons are added to the same main shell while nuclear charge rises."],
+["Which element belongs to the actinide series?","Plutonium",["Plutonium","Cerium","Scandium","Bromine"],"Plutonium is an actinide; cerium is a lanthanide."],
+["Which element has atomic number 74?","Tungsten",["Tungsten","Rhenium","Osmium","Tantalum"],"Tungsten (W) has atomic number 74."],
+["Which statement about a catalyst is correct?","It provides an alternative pathway with lower activation energy",["It provides an alternative pathway with lower activation energy","It changes the equilibrium constant","It is always consumed completely","It increases the enthalpy change"],"A catalyst changes reaction pathway and rate, not the equilibrium constant."]
+],
+[
+["Which quantum number determines the shape of an orbital?","Azimuthal quantum number (ℓ)",["Azimuthal quantum number (ℓ)","Principal quantum number (n)","Magnetic quantum number (mℓ)","Spin quantum number (ms)"],"The azimuthal quantum number determines subshell and orbital shape."],
+["How many orbitals are present in a d subshell?","5",["3","5","7","10"],"A d subshell has five orbitals."],
+["What is the maximum number of electrons in the n = 3 shell?","18",["8","10","18","32"],"The shell capacity is 2n²; for n=3 it is 18."],
+["Which element has the highest first ionization energy among Li, Be, B and C?","Carbon",["Lithium","Beryllium","Boron","Carbon"],"Across this part of period 2, carbon has the highest first ionization energy among the choices."],
+["Which rule states that electrons occupy degenerate orbitals singly with parallel spins before pairing?","Hund's rule",["Hund's rule","Pauli exclusion principle","Aufbau principle","Octet rule"],"Hund's rule describes maximum multiplicity in degenerate orbitals."]
+],
+[
+["Which element has the greatest metallic character among Na, Mg, Al and Si?","Sodium",["Sodium","Magnesium","Aluminium","Silicon"],"Metallic character generally decreases from left to right across a period."],
+["Which oxide is strongly amphoteric?","Aluminium oxide (Al₂O₃)",["Sodium oxide (Na₂O)","Aluminium oxide (Al₂O₃)","Sulfur dioxide (SO₂)","Carbon dioxide (CO₂)"],"Aluminium oxide reacts with both acids and bases."],
+["Which element is a liquid nonmetal at room temperature?","Bromine",["Bromine","Iodine","Chlorine","Sulfur"],"Bromine is liquid at typical room temperature."],
+["Which element has the symbol W?","Tungsten",["Tungsten","Tin","Tellurium","Titanium"],"W comes from the historical name wolfram."],
+["Which statement about noble gases is most accurate?","They have very low chemical reactivity in general",["They have very low chemical reactivity in general","They have exactly zero electron affinity in every case","They never form compounds","They are all radioactive"],"Noble gases are generally unreactive, though some compounds are known."]
+],
+[
+["Which element has the highest boiling point among the following?","Tungsten",["Tungsten","Mercury","Bromine","Neon"],"Tungsten has an exceptionally high boiling point among these choices."],
+["Which element has atomic number 47?","Silver",["Silver","Cadmium","Palladium","Gold"],"Silver (Ag) has atomic number 47."],
+["Which series involves progressive filling of the 4f subshell?","Lanthanides",["Lanthanides","Actinides","Halogens","Alkali metals"],"Lanthanides are associated with filling of the 4f subshell."],
+["Which ion is expected when magnesium loses its two valence electrons?","Mg²⁺",["Mg⁺","Mg²⁺","Mg²⁻","Mg³⁺"],"Magnesium commonly forms a +2 ion."],
+["Which element has the configuration [Kr] 4d¹⁰ 5s¹?","Silver",["Silver","Cadmium","Yttrium","Zirconium"],"Silver's ground-state configuration is [Kr] 4d¹⁰ 5s¹."]
+],
+[
+["Which principle forbids two electrons in an atom from having the same set of four quantum numbers?","Pauli exclusion principle",["Pauli exclusion principle","Hund's rule","Aufbau principle","Heisenberg uncertainty principle"],"No two electrons in an atom can share all four quantum numbers."],
+["Which element is a metalloid in period 4 and group 14?","Germanium",["Germanium","Gallium","Arsenic","Selenium"],"Germanium is in group 14, period 4, and is a metalloid."],
+["What is the oxidation state of sulfur in sulfate, SO₄²⁻?","+6",["+4","+6","+2","−2"],"Four oxygens contribute −8; the ion charge is −2, so sulfur is +6."],
+["Which element is the most abundant in Earth's crust by mass?","Oxygen",["Oxygen","Silicon","Aluminium","Iron"],"Oxygen is the most abundant element in Earth's crust by mass."],
+["Which block contains the majority of transition elements?","d-block",["s-block","p-block","d-block","f-block"],"Transition elements occupy the d-block."]
+],
+[
+["Which element has atomic number 92?","Uranium",["Uranium","Thorium","Plutonium","Radium"],"Uranium has atomic number 92."],
+["Which atom has the largest atomic radius among F, Cl, Br and I?","Iodine",["Fluorine","Chlorine","Bromine","Iodine"],"Atomic radius generally increases down a group."],
+["Which element has a half-filled 4f subshell in its common trivalent ion, Gd³⁺?","Gadolinium",["Gadolinium","Europium","Terbium","Samarium"],"Gd³⁺ has a 4f⁷ configuration."],
+["Which factor is primarily responsible for the lanthanide contraction?","Poor shielding by 4f electrons",["Poor shielding by 4f electrons","Strong shielding by 5d electrons","Increasing principal quantum number","Loss of all valence electrons"],"4f electrons shield nuclear charge inefficiently, causing contraction across the series."],
+["Which element has the symbol Sb?","Antimony",["Antimony","Samarium","Strontium","Selenium"],"Sb is the symbol for antimony."]
+],
+[
+["Which statement about first ionization energy is generally correct?","It generally increases across a period",["It generally increases across a period","It always increases down a group","It is independent of atomic size","It is highest for alkali metals"],"The general trend across a period is upward, with some subshell-related exceptions."],
+["Which element is a liquid metal near room temperature?","Mercury",["Mercury","Gallium","Sodium","Cesium"],"Mercury is liquid at ordinary room temperature."],
+["Which element has the symbol Pb?","Lead",["Lead","Phosphorus","Platinum","Palladium"],"Pb derives from the Latin plumbum."],
+["Which species has the greatest number of electrons?","S²⁻",["S²⁻","Cl⁻","Ar","K⁺"],"Each listed species has 18 electrons; they are isoelectronic."],
+["What is the coordination between atomic number and number of protons?","They are equal",["They are equal","Atomic number is half the protons","Atomic number counts neutrons","They are unrelated"],"Atomic number is defined as the number of protons in the nucleus."]
+],
+[
+["A neutral atom has configuration [Ne] 3s² 3p⁴. Which element is it?","Sulfur",["Sulfur","Phosphorus","Chlorine","Silicon"],"The configuration contains 16 electrons, identifying sulfur."],
+["Which of these is the strongest oxidizing halogen?","Fluorine",["Fluorine","Chlorine","Bromine","Iodine"],"Fluorine is the strongest oxidizing agent among the halogens."],
+["Which element has the symbol Re?","Rhenium",["Rhenium","Radium","Rhodium","Rutherfordium"],"Re is the symbol for rhenium."],
+["What is the maximum number of electrons that can occupy one orbital?","2",["1","2","6","10"],"An orbital can hold two electrons with opposite spins."],
+["Which statement best describes electron affinity?","Energy change when a gaseous atom gains an electron",["Energy change when a gaseous atom gains an electron","Energy needed to remove a proton","Energy released when a nucleus splits","Energy needed to melt an element"],"Electron affinity concerns addition of an electron to a gaseous atom."]
+]
+];
+const levelNames=["Atomic Basics","Symbols & Names","Atomic Numbers","First 20 Elements","Families I","Families II","Periods & Groups","Transition Metals","Beyond Calcium","Mixed Elements","Atomic Number Pro","Group Explorer","Period Explorer","Metal or Nonmetal","Halogen Mission","Noble Gas Zone","Alkali Metals","Alkaline Earths","d-Block Discovery","Element Sprint","Symbols: Advanced","Atomic Number: Advanced","Family Challenge","Period Challenge","Metallic Character","Transition Challenge","p-Block Mission","Heavy Elements","Lanthanide Intro","Actinide Intro","Periodic Trends I","Periodic Trends II","Atomic Structure","Electron Shells","Ion Challenge","Configuration Basics","Rare Elements","Element Symbols: Expert","Mixed Mastery","Periodic Review","Expert: Ionization","Expert: Isoelectronic","Expert: Configurations","Expert: Trends","Expert: Oxides","Expert: Heavy Elements","Expert: Quantum","Expert: Exceptions","Expert: Deep Chemistry","FINAL BOSS"];
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+function makeOptions(correct,pool){let opts=shuffle([correct,...shuffle(pool.filter(x=>x!==correct)).slice(0,3)]);return opts;}
+function basicQuestions(level){
+ const start=(level*5)%elements.length;
+ const chosen=Array.from({length:5},(_,i)=>elements[(start+i*7)%elements.length]);
+ const types=level<=10?[0,1,2,0,1]:level<=20?[2,3,1,2,3]:level<=30?[3,4,2,3,4]:[1,2,3,4,0];
+ return chosen.map((e,i)=>{
+  const type=types[i];
+  let prompt,answer,pool,explain;
+  if(type===0){prompt=`Which chemical symbol represents ${e[0]}?`;answer=e[1];pool=elements.map(x=>x[1]);explain=`${e[0]} is represented by the symbol ${e[1]}.`;}
+  else if(type===1){prompt=`Which element has the symbol ${e[1]}?`;answer=e[0];pool=elements.map(x=>x[0]);explain=`The symbol ${e[1]} represents ${e[0]}.`;}
+  else if(type===2){prompt=`What is the atomic number of ${e[0]}?`;answer=String(e[2]);pool=elements.map(x=>String(x[2]));explain=`${e[0]} has ${e[2]} protons, so its atomic number is ${e[2]}.`;}
+  else if(type===3){prompt=`In which period is ${e[0]} located?`;answer=String(e[4]);pool=["1","2","3","4","5","6","7"];explain=`${e[0]} is in period ${e[4]}.`;}
+  else {prompt=`Which family/classification does ${e[0]} belong to?`;answer=e[5];pool=[...new Set(elements.map(x=>x[5]))];explain=`${e[0]} is classified as a ${e[5]}.`;}
+  return {q:prompt,a:answer,o:makeOptions(answer,pool),ex:explain};
+ });
 }
-
-function nextQuestion() {
-    if (!playing) return;
-
-    questionNumber++;
-
-    const element = elements[
-        Math.floor(Math.random() * elements.length)
-    ];
-
-    const askSymbol = Math.random() < 0.5;
-
-    if (askSymbol) {
-        document.getElementById("question").textContent = element.name;
-        document.getElementById("instruction").textContent =
-            "Choose the correct chemical symbol";
-        correctAnswer = element.symbol;
-    } else {
-        document.getElementById("question").textContent = element.symbol;
-        document.getElementById("instruction").textContent =
-            "Identify the element";
-        correctAnswer = element.name;
-    }
-
-    document.getElementById("level").textContent =
-        "QUESTION " + questionNumber;
-
-    let choices = [correctAnswer];
-
-    while (choices.length < 4) {
-        const random = elements[
-            Math.floor(Math.random() * elements.length)
-        ];
-
-        const answer = askSymbol ? random.symbol : random.name;
-
-        if (!choices.includes(answer)) {
-            choices.push(answer);
-        }
-    }
-
-    choices.sort(() => Math.random() - 0.5);
-
-    const options = document.getElementById("options");
-    options.innerHTML = "";
-
-    choices.forEach(choice => {
-        const button = document.createElement("button");
-        button.textContent = choice;
-        button.onclick = () => checkAnswer(choice);
-        options.appendChild(button);
-    });
+function getQuestions(level){
+ if(level>=41){return shuffle(expert[level-41].map(x=>({q:x[0],a:x[1],o:shuffle(x[2]),ex:x[3]})));}
+ return basicQuestions(level);
 }
-
-function checkAnswer(choice) {
-    if (!playing) return;
-
-    playClick();
-
-    document.querySelectorAll(".options button").forEach(button => {
-        button.disabled = true;
-    });
-
-    if (choice === correctAnswer) {
-        score += 10;
-        playCorrect();
-
-        document.getElementById("feedback").textContent =
-            "✅ Correct! +10";
-
-        document.getElementById("feedback").style.color = "#65e6c4";
-
-    } else {
-        playWrong();
-
-        document.getElementById("feedback").textContent =
-            "❌ Correct answer: " + correctAnswer;
-
-        document.getElementById("feedback").style.color = "#ff8b8b";
-    }
-
-    document.getElementById("score").textContent = score;
-
-    questionTimeout = setTimeout(nextQuestion, 650);
+let currentLevel=1,questions=[],qIndex=0,score=0,timeLeft=30,timerId=null,answered=false;
+let musicOn=false,soundOn=true,audioCtx=null;
+const music=$("bgMusic");
+function safeLoad(){try{return JSON.parse(localStorage.getItem("chemversePeriodicProgress")||"{}");}catch(e){return {};}}
+let saved=safeLoad();
+let completed=new Set(Array.isArray(saved.completed)?saved.completed:[]);
+let starsByLevel=(saved.starsByLevel&&typeof saved.starsByLevel==="object")?saved.starsByLevel:{};
+function unlocked(){return Math.min(50,Math.max(0,...completed)+1);}
+function totalStars(){return Object.values(starsByLevel).reduce((a,b)=>a+(Number(b)||0),0);}
+function save(){try{localStorage.setItem("chemversePeriodicProgress",JSON.stringify({completed:[...completed],starsByLevel}));}catch(e){}}
+function refreshStats(){
+ $("homeLevel").textContent=unlocked()+"/50";
+ $("homeStars").textContent=totalStars()+"/150";
+ $("homeDone").textContent=completed.size;
 }
-
-function endGame() {
-    playing = false;
-
-    clearInterval(timer);
-    clearTimeout(questionTimeout);
-
-    document.getElementById("question").textContent = "Game Over!";
-
-    document.getElementById("instruction").textContent =
-        "Your final score: " + score;
-
-    document.getElementById("options").innerHTML = "";
-
-    document.getElementById("feedback").textContent =
-        "⚛️ Great effort! Try again and beat your score.";
-
-    document.getElementById("startBtn").textContent = "PLAY AGAIN";
-    document.getElementById("startBtn").style.display = "block";
+function renderLevels(){
+ const grid=$("levelGrid");grid.innerHTML="";
+ for(let i=1;i<=50;i++){
+  const b=document.createElement("button");b.className="level";const open=i<=unlocked(),done=completed.has(i);
+  b.disabled=!open;b.classList.toggle("unlocked",open);b.classList.toggle("done",done);
+  const star=Number(starsByLevel[i]||0);
+  b.innerHTML=`<b>${String(i).padStart(2,"0")}</b><small>${done?"★".repeat(star)+"☆".repeat(3-star):open?"UNLOCKED":"LOCKED"}</small>`;
+  b.addEventListener("click",()=>startLevel(i));grid.appendChild(b);
+ }
 }
-
+function showLevels(){renderLevels();showScreen("levels");}
+function playTone(freq,duration=0.09,type="sine"){
+ if(!soundOn)return;
+ try{audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==="suspended")audioCtx.resume();const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();osc.type=type;osc.frequency.value=freq;gain.gain.setValueAtTime(.07,audioCtx.currentTime);gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);osc.connect(gain);gain.connect(audioCtx.destination);osc.start();osc.stop(audioCtx.currentTime+duration);}catch(e){}
+}
+function clickSound(){playTone(520,.045,"triangle");}
+function correctSound(){playTone(760,.12);setTimeout(()=>playTone(980,.12),90);}
+function wrongSound(){playTone(190,.18,"sawtooth");}
+function updateAudioButtons(){$("musicBtn").textContent=musicOn?"♫":"♪";$("musicBtn").style.color=musicOn?"#56e3a1":"#5ee7f7";$("soundBtn").textContent=soundOn?"🔊":"🔇";}
+async function toggleMusic(){
+ musicOn=!musicOn;
+ if(musicOn){try{await music.play();}catch(e){musicOn=false;alert("Music could not start. Check that 'periodic table bgm.mp3' is uploaded in the same folder as this HTML file.");}}
+ else music.pause();
+ updateAudioButtons();
+}
+$("musicBtn").addEventListener("click",toggleMusic);
+$("soundBtn").addEventListener("click",()=>{soundOn=!soundOn;updateAudioButtons();if(soundOn)clickSound();});
+function startMusicAfterTap(){if(musicOn){music.play().catch(()=>{});}}
+function stopTimer(){if(timerId){clearInterval(timerId);timerId=null;}}
+function startLevel(level){
+ if(level>unlocked())return;
+ currentLevel=level;questions=getQuestions(level);qIndex=0;score=0;
+ startMusicAfterTap();showScreen("game");showQuestion();
+}
+function showQuestion(){
+ answered=false;timeLeft=30;stopTimer();
+ $("levelLabel").textContent=`LEVEL ${String(currentLevel).padStart(2,"0")} · ${levelNames[currentLevel-1]}`;
+ $("questionLabel").textContent=`QUESTION ${qIndex+1}/5`;
+ $("timer").textContent="30s";$("progress").style.width=`${qIndex/5*100}%`;
+ $("question").textContent=questions[qIndex].q;$("options").innerHTML="";
+ $("feedback").textContent="";$("feedback").className="feedback";
+ $("scoreLabel").textContent=`SCORE: ${score}`;
+ $("nextBtn").classList.add("hidden");
+ questions[qIndex].o.forEach(option=>{
+  const b=document.createElement("button");b.className="option";b.textContent=option;
+  b.addEventListener("click",()=>chooseAnswer(option,b));$("options").appendChild(b);
+ });
+ timerId=setInterval(()=>{timeLeft--; $("timer").textContent=timeLeft+"s";if(timeLeft<=0){stopTimer();if(!answered)chooseAnswer(null,null,true);}},1000);
+}
+function chooseAnswer(choice,button,timeout=false){
+ if(answered)return;answered=true;stopTimer();
+ const item=questions[qIndex];const buttons=[...$("options").querySelectorAll("button")];
+ buttons.forEach(b=>{b.disabled=true;if(b.textContent===item.a)b.classList.add("correct");});
+ if(choice===item.a){score++;$("feedback").textContent="CORRECT! "+item.ex;$("feedback").className="feedback good";correctSound();}
+ else{$("feedback").textContent=(timeout?"TIME UP! ":"NOT QUITE. ")+`Correct answer: ${item.a}. `+item.ex;$("feedback").className="feedback bad";if(button)button.classList.add("wrong");wrongSound();}
+ $("scoreLabel").textContent=`SCORE: ${score}`;
+ $("progress").style.width=`${(qIndex+1)/5*100}%`;
+ $("nextBtn").classList.remove("hidden");$("nextBtn").textContent=qIndex===4?"FINISH LEVEL →":"NEXT QUESTION →";
+}
+function nextQuestion(){if(!answered)return;clickSound();if(qIndex<4){qIndex++;showQuestion();}else finishLevel();}
+function finishLevel(){
+ stopTimer();completed.add(currentLevel);
+ const earned=score===5?3:score===4?2:score>=2?1:0;
+ starsByLevel[currentLevel]=Math.max(Number(starsByLevel[currentLevel]||0),earned);
+ save();refreshStats();
+ $("resultTitle").textContent=currentLevel===50?"CHEMISTRY MASTER!":"LEVEL COMPLETE!";
+ $("resultStars").textContent="★".repeat(earned)+"☆".repeat(3-earned);
+ $("resultScore").textContent=`${score} / 5 correct`;
+ $("resultMessage").textContent=earned===3?"Perfect run! Outstanding chemistry knowledge.":earned===2?"Great work! You are getting stronger.":earned===1?"Good effort. Replay to earn more stars.":"Keep practising — replay this level and try again.";
+ $("nextLevelBtn").classList.toggle("hidden",currentLevel===50);
+ $("replayBtn").textContent="REPLAY LEVEL";
+ showScreen("result");
+}
+$("nextBtn").addEventListener("click",nextQuestion);
+$("continueBtn").addEventListener("click",()=>startLevel(Math.min(unlocked(),Math.max(1,completed.size?unlocked():1))));
+$("levelsBtn").addEventListener("click",showLevels);
+$("homeBtn").addEventListener("click",()=>{refreshStats();showScreen("home");});
+$("nextLevelBtn").addEventListener("click",()=>startLevel(Math.min(50,currentLevel+1)));
+$("replayBtn").addEventListener("click",()=>startLevel(currentLevel));
+$("resultLevelsBtn").addEventListener("click",showLevels);
+$("resultHomeBtn").addEventListener("click",()=>{refreshStats();showScreen("home");});
+$("resetBtn").addEventListener("click",()=>{
+ if(confirm("Reset all CHEMVERSE Periodic Table Challenge progress? This cannot be undone.")){
+  completed.clear();starsByLevel={};save();refreshStats();renderLevels();
+ }
+});
+refreshStats();updateAudioButtons();
 </script>
-
 </body>
 </html>

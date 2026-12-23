@@ -1,201 +1,181 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CHEMVERSE - Chemical Detective</title>
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#071321"><title>CHEMVERSE | Chemical Detective</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#101827;color:#fff;font-family:Arial,sans-serif}
-header{text-align:center;padding:25px 15px;background:#172b40}
-header h1{color:#42e6a4;margin:5px}
-header p{color:#b8c8d8}
-main{max-width:600px;margin:25px auto;padding:15px}
-.card{background:#1c2b40;border:1px solid #344b60;border-radius:16px;padding:22px;margin-bottom:18px}
-input{width:100%;padding:14px;border-radius:9px;border:0;font-size:16px;margin:10px 0}
-button{background:#27c995;color:#071c19;border:0;padding:14px;border-radius:9px;font-size:16px;font-weight:bold;width:100%;margin-top:10px}
-button.option{background:#30445c;color:white;text-align:left}
-button:disabled{opacity:.6}
-.small{color:#aabbd0;font-size:14px}
-#game{display:none}
-#feedback{font-weight:bold;margin-top:15px}
-#musicBtn{background:#344967;color:white;margin-bottom:15px}
-</style>
-</head>
-<body>
-
-<header>
-<h1>🧪 CHEMVERSE</h1>
-<p>LEARN • PLAY • COMPETE</p>
-</header>
-
-<main>
-
-<section class="card">
-<button id="musicBtn" onclick="toggleMusic()">🔊 MUSIC ON</button>
-</section>
-
-<section class="card" id="register">
-<h2>🕵️ Chemical Detective</h2>
-<p>Welcome, Detective! Solve chemistry mysteries and earn points.</p>
-<label>Your name</label>
-<input id="player" placeholder="Enter your name">
-<button onclick="playClick();startGame()">Start Investigation</button>
-</section>
-
-<section class="card" id="game">
-<p class="small" id="progress"></p>
-<h2 id="question"></h2>
-<p id="clue"></p>
-<div id="options"></div>
-<p id="feedback"></p>
-<p>⭐ Score: <span id="score">0</span></p>
-<button id="next" onclick="playClick();nextQuestion()" style="display:none">Next Case →</button>
-</section>
-
-<section class="card" id="result" style="display:none">
-<h2>🏆 Investigation Complete!</h2>
-<h3 id="finalName"></h3>
-<h1 id="finalScore"></h1>
-<p>Great work, Detective!</p>
-<button onclick="playClick();location.reload()">Play Again</button>
-</section>
-
-</main>
-
-<audio id="bgMusic" loop preload="auto">
-<source src="chemical%20detective%20bgm.mp3" type="audio/mpeg">
-</audio>
-
+:root{--bg:#071321;--panel:#10243a;--line:#31516a;--cyan:#55f0df;--green:#63f2b0;--gold:#ffd66b;--muted:#a5bdd0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 0,#17405a 0,transparent 36%),linear-gradient(145deg,#06111f,#0c2033 60%,#071321);color:#eff9ff;font-family:Arial,sans-serif}
+header{text-align:center;padding:22px 12px 16px;background:#071523dd;border-bottom:1px solid #24445c}header h1{margin:0;color:var(--cyan);letter-spacing:3px;text-shadow:0 0 18px #55f0df55}header p{margin:7px 0 0;color:var(--muted);font-size:12px;letter-spacing:2px}
+main{max-width:760px;margin:16px auto;padding:12px}.top{display:flex;justify-content:flex-end;gap:8px;margin-bottom:12px}.audio{width:42px;height:42px;min-width:42px;padding:0;margin:0;border-radius:50%;background:#19374f;color:white;border:1px solid #42647c;font-size:18px}
+.card{background:linear-gradient(145deg,#122940,#0d1d30);border:1px solid var(--line);border-radius:18px;padding:clamp(17px,4vw,25px);margin-bottom:14px;box-shadow:0 12px 30px #0003}h2{margin:0 0 12px;color:var(--cyan)}p{line-height:1.55}.muted{color:var(--muted);font-size:13px}
+input{width:100%;padding:14px;border-radius:10px;border:1px solid #42627b;background:#091827;color:white;font-size:16px;margin:8px 0 12px}
+button{width:100%;padding:14px;margin-top:10px;border:0;border-radius:10px;background:linear-gradient(100deg,var(--cyan),var(--green));color:#06201e;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}.secondary{background:#1b3852;color:#eff9ff;border:1px solid #42627b}.option{background:#1b3650;color:white;border:1px solid #3a5b76;text-align:left}.option.correct{background:#15503f;border-color:#63f2b0}.option.wrong{background:#552b39;border-color:#ff8494}
+#levels,#game,#result{display:none}.stats{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin:10px 0}
+.pill{display:inline-block;background:#17384d;color:var(--cyan);border-radius:30px;padding:6px 10px;font-size:12px;font-weight:bold;letter-spacing:1px}
+.track{height:8px;background:#203b51;border-radius:20px;overflow:hidden;margin:10px 0 17px}.fill{height:100%;background:linear-gradient(90deg,var(--cyan),var(--green));width:0;transition:width .2s}
+#clue{background:#0a1a2a;border-left:3px solid #78aaff;padding:12px;border-radius:9px;color:#c9dced}#feedback{min-height:28px;font-weight:bold;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0}.level{margin:0;padding:12px 3px;background:#1b3650;color:#eaf7ff;border:1px solid #3b5b75;font-size:13px}.level.open{border-color:#55cbb9;color:var(--cyan)}.level.done{background:#164638;color:#caffdf}
+.score{font-size:clamp(34px,9vw,52px);color:var(--gold);font-weight:900}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+@media(max-width:430px){.grid{grid-template-columns:repeat(4,1fr)}}
+</style></head><body>
+<header><h1>🧪 CHEMVERSE</h1><p>LEARN • INVESTIGATE • MASTER CHEMISTRY</p></header>
+<main><div class="top"><button class="audio" id="musicBtn" aria-label="Toggle music">🔊</button><button class="audio" id="soundBtn" aria-label="Toggle sound">🎵</button></div>
+<section class="card" id="home"><span class="pill">50 LEVELS • 250 CASES</span><h2 style="margin-top:14px">🕵️ Chemical Detective</h2><p>Welcome, Detective! Study each clue, identify the chemistry and solve five different cases in every level.</p><label for="player">Detective name</label><input id="player" maxlength="24" placeholder="Enter your name"><div class="stats"><span id="progressSaved"></span><span id="starsSaved"></span></div><button id="continueBtn">Continue Investigation</button><button class="secondary" id="selectBtn">Select Level</button><p class="muted">Unlocked levels and best stars are saved on this device.</p></section>
+<section class="card" id="levels"><h2>🗂️ Case Files</h2><div class="stats"><span id="unlockedText"></span><span id="totalStarsText"></span></div><div class="grid" id="levelGrid"></div><button class="secondary" id="backBtn">← Back</button></section>
+<section class="card" id="game"><div class="stats"><span id="levelTitle"></span><span id="caseNo"></span><span>⭐ <b id="score">0</b></span></div><div class="track"><div class="fill" id="fill"></div></div><h2 id="question"></h2><p id="clue"></p><div id="options"></div><p id="feedback" aria-live="polite"></p><button id="nextBtn" style="display:none">Next Case →</button></section>
+<section class="card" id="result"><span class="pill">INVESTIGATION REPORT</span><h2 style="margin-top:13px">🏆 Level Complete!</h2><h3 id="finalName"></h3><div class="score" id="finalScore"></div><h3 id="starResult"></h3><p id="message"></p><div class="actions"><button id="nextLevelBtn">Next Level →</button><button class="secondary" id="casesBtn">Case Files</button></div><button class="secondary" id="homeBtn">Home</button></section></main>
+<audio id="bgMusic" loop preload="auto"><source src="chemical%20detective%20bgm.mp3" type="audio/mpeg"></audio>
 <script>
-
-// BACKGROUND MUSIC
-const bgMusic=document.getElementById("bgMusic");
-let musicOn=true;
-
-function startMusic(){
-if(!musicOn)return;
-bgMusic.play().catch(()=>{});
-}
-
-function toggleMusic(){
-musicOn=!musicOn;
-const btn=document.getElementById("musicBtn");
-
-if(musicOn){
-startMusic();
-btn.textContent="🔊 MUSIC ON";
-}else{
-bgMusic.pause();
-btn.textContent="🔇 MUSIC OFF";
-}
-}
-
-// SOUND EFFECTS
-let audioContext;
-
-function playTone(frequency,duration,type="sine",volume=0.08){
-try{
-if(!audioContext){
-audioContext=new (window.AudioContext||window.webkitAudioContext)();
-}
-if(audioContext.state==="suspended"){
-audioContext.resume();
-}
-const oscillator=audioContext.createOscillator();
-const gain=audioContext.createGain();
-oscillator.connect(gain);
-gain.connect(audioContext.destination);
-oscillator.type=type;
-oscillator.frequency.value=frequency;
-gain.gain.setValueAtTime(volume,audioContext.currentTime);
-gain.gain.exponentialRampToValueAtTime(0.001,audioContext.currentTime+duration);
-oscillator.start();
-oscillator.stop(audioContext.currentTime+duration);
-}catch(e){}
-}
-
-function playClick(){
-playTone(650,0.08,"sine",0.06);
-}
-
-function playCorrect(){
-playTone(850,0.12,"sine",0.08);
-setTimeout(()=>playTone(1100,0.16,"sine",0.08),100);
-}
-
-function playWrong(){
-playTone(220,0.2,"triangle",0.07);
-}
-
-// GAME QUESTIONS
-const cases=[
-{q:"A white precipitate forms when silver nitrate is added to a solution. It dissolves in ammonia. Which ion is present?",c:"Think about the characteristic silver halide tests.",o:["Chloride (Cl⁻)","Sulphate (SO₄²⁻)","Nitrate (NO₃⁻)","Carbonate (CO₃²⁻)"],a:0,e:"AgCl is a white precipitate and dissolves in dilute ammonia."},
-{q:"Which gas turns limewater milky?",c:"This gas forms an insoluble carbonate.",o:["Oxygen","Hydrogen","Carbon dioxide","Nitrogen"],a:2,e:"CO₂ reacts with limewater to form CaCO₃."},
-{q:"What is the oxidation state of Mn in KMnO₄?",c:"Remember K is +1 and oxygen is -2.",o:["+2","+4","+6","+7"],a:3,e:"1 + x - 8 = 0, so Mn = +7."},
-{q:"Which element has atomic number 17?",c:"It belongs to the halogen family.",o:["Fluorine","Chlorine","Bromine","Iodine"],a:1,e:"Chlorine has atomic number 17."},
-{q:"Which bond is present in a water molecule?",c:"Consider the difference in electronegativity.",o:["Ionic","Metallic","Polar covalent","Non-polar covalent"],a:2,e:"O-H bonds are polar covalent bonds."}
+"use strict";
+const $=id=>document.getElementById(id), music=$("bgMusic");
+let musicOn=true,soundOn=true,ctx=null,name="",level=1,qi=0,points=0,locked=1,stars={};
+const make=(q,c,o,a,e)=>({q,c,o,a,e});
+// The first 40 levels use foundation-to-advanced cases; final 10 use expert cases.
+const core=[
+make("Which gas turns clear limewater milky?","It forms an insoluble carbonate.",["Oxygen","Hydrogen","Carbon dioxide","Nitrogen"],2,"CO₂ reacts with limewater to form insoluble calcium carbonate."),
+make("A glowing splint relights in a gas. Identify it.","This gas supports combustion.",["Hydrogen","Oxygen","Carbon dioxide","Chlorine"],1,"Oxygen supports combustion and relights a glowing splint."),
+make("A burning splint gives a squeaky pop in a gas. Which gas?","A characteristic test for a combustible gas.",["Hydrogen","Nitrogen","Oxygen","Argon"],0,"Hydrogen burns with a characteristic squeaky pop."),
+make("Which gas turns damp red litmus paper blue?","It forms an alkaline solution in water.",["Chlorine","Ammonia","Sulphur dioxide","Carbon dioxide"],1,"Ammonia dissolves in water to give an alkaline solution."),
+make("A greenish-yellow gas bleaches damp litmus. Identify it.","It is a reactive halogen.",["Oxygen","Nitrogen","Chlorine","Hydrogen"],2,"Chlorine bleaches damp litmus paper."),
+make("A white precipitate with AgNO₃ dissolves in dilute ammonia. Which ion?","Think of silver halide tests.",["Chloride","Sulphate","Nitrate","Carbonate"],0,"AgCl is white and dissolves in dilute ammonia."),
+make("Which ion gives a white precipitate with BaCl₂ that remains in dilute acid?","The solid is barium sulphate.",["Nitrate","Sulphate","Chloride","Ammonium"],1,"BaSO₄ is insoluble in dilute acids."),
+make("Which cation gives a blue precipitate with aqueous NaOH?","Its hydroxide has a characteristic blue colour.",["Fe³⁺","Cu²⁺","Zn²⁺","Ca²⁺"],1,"Cu²⁺ forms blue Cu(OH)₂."),
+make("Which cation gives a reddish-brown precipitate with NaOH?","It forms a transition-metal hydroxide.",["Fe³⁺","Cu²⁺","Al³⁺","Mg²⁺"],0,"Fe³⁺ forms reddish-brown Fe(OH)₃."),
+make("What is the oxidation state of Mn in KMnO₄?","K is +1 and O is −2.",["+2","+4","+6","+7"],3,"1 + x − 8 = 0, so Mn is +7."),
+make("What is the oxidation state of Cr in K₂Cr₂O₇?","K is +1 and O is −2.",["+3","+4","+6","+7"],2,"2 + 2x − 14 = 0, so Cr is +6."),
+make("What is the oxidation state of S in H₂SO₄?","H is +1 and O is −2.",["+2","+4","+6","−2"],2,"2 + x − 8 = 0, so S is +6."),
+make("What is the oxidation state of N in NH₄⁺?","The total ionic charge is +1.",["−3","−2","+3","+5"],0,"x + 4 = +1, so N is −3."),
+make("What is the oxidation state of oxygen in H₂O₂?","Hydrogen peroxide is a peroxide.",["−2","−1","0","+1"],1,"Oxygen is −1 in peroxides."),
+make("Which element has atomic number 17?","It is a Period 3 halogen.",["Fluorine","Chlorine","Bromine","Iodine"],1,"Chlorine has atomic number 17."),
+make("Which element has the symbol K?","Its symbol comes from kalium.",["Krypton","Calcium","Potassium","Krypton"],2,"K is potassium."),
+make("Which element has atomic number 26?","It is a transition metal.",["Cobalt","Iron","Nickel","Copper"],1,"Iron has atomic number 26."),
+make("Which element is represented by Ag?","Its symbol comes from argentum.",["Gold","Silver","Argon","Aluminium"],1,"Ag is silver."),
+make("Which element has the symbol W?","Its symbol comes from wolfram.",["Tungsten","Tin","Titanium","Vanadium"],0,"W is tungsten."),
+make("Which bond joins atoms within a water molecule?","O–H electrons are shared unequally.",["Ionic","Metallic","Polar covalent","Non-polar covalent"],2,"O–H bonds are polar covalent."),
+make("Which substance has a giant ionic lattice?","It contains oppositely charged ions.",["Methane","Sodium chloride","Carbon dioxide","Oxygen"],1,"Solid NaCl has a giant ionic lattice."),
+make("Which molecule has a non-polar bond between identical atoms?","Both atoms have equal electronegativity.",["HCl","H₂","H₂O","NH₃"],1,"The H–H bond is non-polar."),
+make("Which particle is transferred when an ionic bond forms?","One atom loses and another gains it.",["Proton","Neutron","Electron","Nucleus"],2,"Ionic bonding involves electron transfer."),
+make("Which substance conducts electricity when molten because ions can move?","Its charged particles become mobile when melted.",["Solid NaCl","Molten NaCl","Solid sugar","Pure water"],1,"Molten NaCl conducts through mobile ions."),
+make("Which solution is most acidic?","Lower pH means greater acidity.",["pH 2","pH 5","pH 7","pH 10"],0,"pH 2 is the most acidic."),
+make("What forms when an acid reacts with a carbonate?","The reaction releases a gas.",["Hydrogen","Oxygen","Carbon dioxide","Nitrogen"],2,"Acid + carbonate gives salt, water and CO₂."),
+make("Which indicator turns pink in alkaline solution?","It is colourless in acid.",["Methyl orange","Phenolphthalein","Blue litmus","Universal indicator"],1,"Phenolphthalein is pink in alkali."),
+make("What is the pH of neutral water at 25°C?","[H⁺] equals [OH⁻].",["0","3","7","14"],2,"Neutral water has pH 7 at 25°C."),
+make("Which acid is present in vinegar?","It is a weak organic acid.",["Hydrochloric","Ethanoic","Sulphuric","Nitric"],1,"Vinegar contains ethanoic acid."),
+make("Which metal reacts vigorously with cold water?","It is a Group 1 metal.",["Copper","Sodium","Silver","Gold"],1,"Sodium reacts vigorously with cold water."),
+make("Which metal is extracted from bauxite?","The ore contains hydrated aluminium oxide.",["Iron","Copper","Aluminium","Zinc"],2,"Aluminium is extracted from alumina by electrolysis."),
+make("Which metal forms a protective oxide film?","Its oxide layer prevents further corrosion.",["Sodium","Aluminium","Potassium","Calcium"],1,"Aluminium forms a protective Al₂O₃ layer."),
+make("Which metal is liquid near room temperature?","It is a silvery metal.",["Mercury","Iron","Sodium","Magnesium"],0,"Mercury is liquid at ordinary room temperature."),
+make("Which catalyst is used in the Haber process?","It helps nitrogen react with hydrogen.",["Iron","Copper","Silver","Lead"],0,"Finely divided iron is used in the Haber process."),
+make("Which technique obtains pure water from seawater?","The solvent is vaporised and condensed.",["Filtration","Simple distillation","Chromatography","Decantation"],1,"Distillation separates water from dissolved salts."),
+make("Which method separates coloured dyes in ink?","Components travel at different rates through a stationary phase.",["Crystallisation","Chromatography","Sublimation","Filtration"],1,"Paper chromatography separates dyes."),
+make("Which method separates an insoluble solid from a liquid?","A porous barrier retains the solid.",["Filtration","Distillation","Chromatography","Fractional distillation"],0,"Filtration separates insoluble solids from liquids."),
+make("Which method separates miscible liquids with close boiling points?","It uses a fractionating column.",["Filtration","Fractional distillation","Magnetic separation","Sublimation"],1,"Fractional distillation separates miscible liquids with similar boiling points."),
+make("Which gas forms at the cathode during electrolysis of acidified water?","Reduction occurs at the cathode.",["Oxygen","Hydrogen","Chlorine","Nitrogen"],1,"Hydrogen ions gain electrons at the cathode."),
+make("In electrolysis, which electrode attracts anions?","Anions carry negative charge.",["Cathode","Anode","Both","Neither"],1,"Anions migrate to the positive anode."),
+make("What is the charge on a calcium ion?","Calcium loses two outer electrons.",["+1","+2","−1","−2"],1,"Calcium forms Ca²⁺."),
+make("What is the formula of magnesium chloride?","Mg is 2+; chloride is 1−.",["MgCl","MgCl₂","Mg₂Cl","Mg₂Cl₃"],1,"One Mg²⁺ balances two Cl⁻ ions."),
+make("Which ion forms when oxygen gains two electrons?","It completes its valence shell.",["O⁺","O²⁺","O⁻","O²⁻"],3,"Oxygen forms O²⁻."),
+make("Which element is the most electronegative?","It is the smallest halogen.",["Oxygen","Chlorine","Fluorine","Nitrogen"],2,"Fluorine is the most electronegative element."),
+make("What happens to atomic radius across a period?","Nuclear charge rises while electrons enter the same shell.",["Increases","Decreases","Constant","Doubles"],1,"Atomic radius generally decreases across a period."),
+make("What happens to first ionisation energy down Group 1?","The outer electron is farther away and more shielded.",["Increases","Decreases","Constant","Zero"],1,"First ionisation energy generally decreases down Group 1."),
+make("Which is the Period 3 noble gas?","Its atomic number is 18.",["Neon","Argon","Krypton","Helium"],1,"Argon is the Period 3 noble gas."),
+make("Which family has seven valence electrons?","They are one electron short of a noble-gas configuration.",["Alkali metals","Alkaline earth metals","Halogens","Noble gases"],2,"Halogens have seven valence electrons.")
 ];
-
-let index=0,score=0,answered=false,name="";
-
-function startGame(){
-name=document.getElementById("player").value.trim();
-if(!name){alert("Please enter your name!");return;}
-
-startMusic();
-
-document.getElementById("register").style.display="none";
-document.getElementById("game").style.display="block";
-showQuestion();
-}
-
-function showQuestion(){
-answered=false;
-let c=cases[index];
-document.getElementById("progress").textContent="CASE "+(index+1)+" OF "+cases.length;
-document.getElementById("question").textContent=c.q;
-document.getElementById("clue").textContent="🔎 Clue: "+c.c;
-document.getElementById("feedback").textContent="";
-document.getElementById("next").style.display="none";
-let box=document.getElementById("options");
-box.innerHTML="";
-c.o.forEach((option,i)=>{
-let b=document.createElement("button");
-b.className="option";
-b.textContent=String.fromCharCode(65+i)+". "+option;
-b.onclick=()=>answer(i);
-box.appendChild(b);
-});
-}
-
-function answer(i){
-if(answered)return;
-playClick();
-answered=true;
-let c=cases[index];
-let correct=i===c.a;
-if(correct){
-score+=10;
-playCorrect();
-}else{
-playWrong();
-}
-document.getElementById("score").textContent=score;
-document.getElementById("feedback").textContent=(correct?"✅ Correct! +10 points. ":"❌ Not quite. ")+c.e;
-document.querySelectorAll(".option").forEach(b=>b.disabled=true);
-document.getElementById("next").style.display="block";
-}
-
-function nextQuestion(){
-index++;
-if(index<cases.length){showQuestion();return;}
-document.getElementById("game").style.display="none";
-document.getElementById("result").style.display="block";
-document.getElementById("finalName").textContent="Detective: "+name;
-document.getElementById("finalScore").textContent=score+" / 50 points";
-}
-
-</script>
-</body>
-</html>
+const expert=[
+make("Which element has ground-state configuration [Ar] 3d⁵ 4s¹?","It is a well-known electron-configuration exception.",["Manganese","Chromium","Iron","Cobalt"],1,"Chromium has [Ar] 3d⁵ 4s¹."),
+make("Which element has ground-state configuration [Ar] 3d¹⁰ 4s¹?","A filled d subshell contributes to its exceptional configuration.",["Nickel","Zinc","Copper","Gallium"],2,"Copper has [Ar] 3d¹⁰ 4s¹."),
+make("Which species has the smallest radius in the isoelectronic series O²⁻, F⁻, Na⁺, Mg²⁺?","They all have 10 electrons; compare nuclear charge.",["O²⁻","F⁻","Na⁺","Mg²⁺"],3,"Mg²⁺ has the greatest nuclear charge and smallest radius."),
+make("Which oxide is amphoteric?","It reacts with both acids and strong bases.",["Na₂O","CO₂","Al₂O₃","SO₃"],2,"Aluminium oxide is amphoteric."),
+make("Which is the Lewis acid in BF₃ + NH₃ → F₃B←NH₃?","A Lewis acid accepts an electron pair.",["NH₃","BF₃","F⁻","H₂"],1,"BF₃ accepts a lone pair from NH₃."),
+make("For N₂ + 3H₂ ⇌ 2NH₃, what does increased pressure do at constant temperature?","Compare gas mole counts on both sides.",["Shifts left","Shifts right","No shift","Stops reaction"],1,"The equilibrium shifts right, toward fewer gas molecules."),
+make("A 1.0 × 10⁻³ M strong monoprotic acid is fully dissociated. What is its pH?","pH = −log₁₀[H⁺].",["1","2","3","11"],2,"pH = −log₁₀(10⁻³) = 3."),
+make("Which orbital has two angular nodes?","Angular node count equals l.",["s","p","d","f"],2,"A d orbital has l = 2 and two angular nodes."),
+make("Which quantum number identifies the principal shell?","It is a positive integer.",["n","l","mₗ","mₛ"],0,"The principal quantum number n identifies the main energy level."),
+make("Which ion is isoelectronic with neon?","Count electrons in each species.",["Na⁺","Mg²⁺","F⁻","All of these"],3,"Na⁺, Mg²⁺ and F⁻ each have 10 electrons."),
+make("Which statement about a catalyst is correct?","It changes the pathway, not the equilibrium position.",["Changes K","Lowers activation energy in both directions","Changes ΔG°","Is consumed completely"],1,"A catalyst lowers activation energy and does not change equilibrium."),
+make("Which condition favours an exothermic forward equilibrium reaction?","Treat heat as a product in Le Chatelier’s principle.",["Increase temperature","Decrease temperature","Add catalyst","Always decrease pressure"],1,"Lowering temperature favours the exothermic direction."),
+make("What is the hybridisation of carbon in methane?","Four equivalent sigma bonds are tetrahedral.",["sp","sp²","sp³","dsp²"],2,"Carbon is sp³ hybridised in methane."),
+make("What is the molecular shape of BF₃?","Boron has three bonding pairs and no lone pair.",["Trigonal pyramidal","Trigonal planar","Tetrahedral","Bent"],1,"BF₃ is trigonal planar."),
+make("Which molecule is paramagnetic in its ground state?","It has unpaired electrons in molecular orbitals.",["N₂","O₂","CO₂","CH₄"],1,"O₂ has two unpaired electrons in π* orbitals."),
+make("Which element has a +3 ion with a 3d⁵ configuration?","Neutral iron is [Ar] 3d⁶ 4s².",["Fe","Co","Ni","Cu"],0,"Fe³⁺ is [Ar] 3d⁵."),
+make("What is the oxidation state of Pt in [PtCl₆]²⁻?","Each chloride ligand has charge −1.",["+2","+3","+4","+6"],2,"x − 6 = −2, so Pt is +4."),
+make("What is the oxidation state of Fe in [Fe(CN)₆]⁴⁻?","Each cyanide ligand has charge −1.",["+2","+3","+4","+6"],0,"x − 6 = −4, so Fe is +2."),
+make("Which ligand is hexadentate?","It can coordinate through six donor atoms.",["NH₃","Cl⁻","EDTA⁴⁻","H₂O"],2,"EDTA⁴⁻ can bind through six donor atoms."),
+make("Which geometry is typical for [Ni(CN)₄]²⁻?","CN⁻ is strong-field; Ni(II) is d⁸.",["Tetrahedral","Square planar","Octahedral","Trigonal bipyramidal"],1,"[Ni(CN)₄]²⁻ is square planar and diamagnetic."),
+make("For a first-order reaction, what are the units of k?","Rate constant units depend on reaction order.",["mol L⁻¹ s⁻¹","s⁻¹","L mol⁻¹ s⁻¹","mol² L⁻² s⁻¹"],1,"A first-order rate constant has units s⁻¹."),
+make("For rate = k[A]², what is the half-life dependence?","Use the integrated second-order rate law.",["Independent of [A]₀","Inversely proportional to [A]₀","Directly proportional to [A]₀²","Always constant"],1,"t½ = 1/(k[A]₀)."),
+make("Which relation connects standard Gibbs energy and equilibrium constant?","Use the logarithmic thermodynamic relationship.",["ΔG° = RT ln K","ΔG° = −RT ln K","ΔG° = K/RT","ΔG° = 0 always"],1,"ΔG° = −RT ln K."),
+make("A buffer has pKa 4.76 and equal acid/base concentrations. What is its pH?","Apply Henderson–Hasselbalch.",["3.76","4.00","4.76","5.76"],2,"When [A⁻] = [HA], pH = pKa."),
+make("Which ion has a d¹⁰ configuration and is typically colourless?","A filled d subshell prevents ordinary d–d transitions.",["Cu²⁺","Zn²⁺","Ti³⁺","Ni²⁺"],1,"Zn²⁺ has a 3d¹⁰ configuration."),
+make("Which species is the strongest oxidising agent among these couples?","More positive standard reduction potential means stronger oxidising agent.",["Li⁺/Li −3.04 V","Zn²⁺/Zn −0.76 V","Cu²⁺/Cu +0.34 V","Ag⁺/Ag +0.80 V"],3,"Ag⁺/Ag has the most positive reduction potential."),
+make("What is the standard cell potential for E°cathode=+0.80 V and E°anode=−0.44 V?","E°cell = E°cathode − E°anode.",["+0.36 V","+0.44 V","+1.24 V","−1.24 V"],2,"0.80 − (−0.44) = +1.24 V."),
+make("Which species has bond order 2.5 in simple MO theory?","Removing an antibonding electron from O₂ raises bond order.",["O₂²⁻","O₂⁻","O₂","O₂⁺"],3,"O₂⁺ has bond order 2.5."),
+make("Which statement about the lanthanide contraction is correct?","4f electrons shield nuclear charge poorly.",["It is caused by perfect shielding","It results partly from poor 4f shielding","It affects only Group 1","It increases all radii"],1,"Poor shielding by 4f electrons causes gradual contraction."),
+make("Which element has atomic number 92?","It is a heavy naturally occurring actinide.",["Thorium","Uranium","Plutonium","Americium"],1,"Uranium has atomic number 92."),
+make("Which condition gives ΔG < 0 when ΔH is positive?","The entropy term must outweigh positive enthalpy.",["Low T, negative ΔS","High T, positive ΔS","Any T, zero ΔS","Low T only"],1,"With positive ΔH and ΔS, sufficiently high T makes ΔG negative."),
+make("Which complex is diamagnetic in a strong-field octahedral d⁶ case?","Strong field pairs all six electrons in t₂g.",["High-spin d⁶","Low-spin d⁶","High-spin d⁵","d⁷"],1,"Low-spin d⁶ is t₂g⁶ with no unpaired electrons."),
+make("Which molecule is linear despite having five electron domains?","Three equatorial lone pairs leave two axial bonds.",["SF₄","ClF₃","XeF₂","BrF₅"],2,"XeF₂ is linear."),
+make("Which is the correct ligand field order among these?","Use the simplified spectrochemical series.",["I⁻ < Br⁻ < Cl⁻ < F⁻ < H₂O < NH₃ < CN⁻","CN⁻ < NH₃ < H₂O < F⁻","H₂O < I⁻ < CN⁻","All equal"],0,"CN⁻ is a strong-field ligand; I⁻ is weak-field."),
+make("Which complex has a coordination number of six?","Count donor atoms bound to the metal.",["[Ag(NH₃)₂]⁺","[CuCl₄]²⁻","[Co(NH₃)₆]³⁺","[Ni(CN)₄]²⁻"],2,"Six monodentate ammonia ligands give coordination number six."),
+make("Which statement about the trans effect is correct?","It is a kinetic effect in square-planar substitution.",["It is a thermodynamic effect only","A ligand can labilise the ligand trans to itself","It changes atomic number","It applies only to gases"],1,"The trans effect directs substitution trans to a ligand in square-planar complexes."),
+make("Which equation is the correct Kc expression for N₂ + 3H₂ ⇌ 2NH₃?","Products over reactants, with coefficients as powers.",["[N₂][H₂]³/[NH₃]²","[NH₃]²/([N₂][H₂]³)","[NH₃]/([N₂]+[H₂])","[NH₃]²/[N₂]"],1,"Kc = [NH₃]² / ([N₂][H₂]³)."),
+make("Which quantum-number set is impossible?","For a given n, l ranges from 0 to n−1.",["n=2,l=1","n=3,l=2","n=2,l=2","n=4,l=0"],2,"When n=2, l can only be 0 or 1."),
+make("Which orbital has three angular nodes?","Angular nodes equal l.",["s","p","d","f"],3,"An f orbital has l=3 and three angular nodes."),
+make("Which is the correct number of radial nodes for a 3p orbital?","Radial nodes = n − l − 1.",["0","1","2","3"],1,"3 − 1 − 1 = 1 radial node."),
+make("Which statement about the Born–Haber cycle is correct?","It applies Hess’s law to ionic solid formation.",["It measures rate","It relates enthalpy changes in ionic solid formation","It predicts molecular shape","It is organic only"],1,"A Born–Haber cycle applies Hess’s law to ionic lattice formation."),
+make("Which factor increases lattice enthalpy magnitude, all else equal?","Coulombic attraction becomes stronger.",["Higher charges and smaller ionic radii","Smaller charges and larger radii","Lower charge","Greater ion separation"],0,"Higher ionic charges and smaller radii strengthen electrostatic attraction."),
+make("Which statement about entropy of a perfect crystal at 0 K is correct?","This is the third law of thermodynamics.",["Maximum","Zero","Negative infinity","Equal to enthalpy"],1,"A perfect crystal has zero entropy at absolute zero."),
+make("Which statement about the Nernst equation is correct?","It relates electrode potential to reaction quotient.",["Potential is concentration-independent","Potential depends on reaction quotient","It applies only to acids","E° is always zero"],1,"The Nernst equation relates E to E° and Q."),
+make("Which species is reduced in Zn + Cu²⁺ → Zn²⁺ + Cu?","Reduction is gain of electrons.",["Zn","Cu²⁺","Zn²⁺","Cu"],1,"Cu²⁺ gains electrons to form Cu."),
+make("Which statement about an SN2 reaction is correct?","Backside attack occurs in one concerted step.",["It forms a carbocation","It gives inversion at a chiral centre","Its rate depends only on substrate","It gives racemisation"],1,"SN2 backside attack causes inversion of configuration."),
+make("Which mechanism is favoured by a primary alkyl halide and strong nucleophile in polar aprotic solvent?","Primary substrates are less sterically hindered.",["SN1","SN2","E1 only","Radical substitution"],1,"Primary alkyl halides commonly undergo SN2."),
+make("What is the major product of Markovnikov hydration of propene?","The OH group attaches to the more substituted carbon.",["Propan-1-ol","Propan-2-ol","Propanal","Propanoic acid"],1,"Markovnikov hydration gives propan-2-ol."),
+make("Which reagent converts an aldehyde to a silver mirror?","It is a mild oxidising reagent.",["Tollens’ reagent","Bromine water","Lucas reagent","Biuret reagent"],0,"Tollens’ reagent is reduced to metallic silver by aldehydes."),
+make("Which statement about a meso compound is correct?","It has stereocentres but internal symmetry.",["Always optically active","Stereocentres but achiral due to symmetry","No stereocentres","A racemic mixture"],1,"A meso compound is achiral due to an internal symmetry element."),
+make("Which statement about a primary kinetic isotope effect is correct?","It occurs when the labelled bond is broken in the rate-limiting step.",["It is nuclear decay","It occurs when the isotope-labelled bond is broken in the rate-determining step","It is independent of mass","It measures pH"],1,"A primary kinetic isotope effect indicates bond cleavage involving the isotope in the rate-limiting step."),
+make("Which statement about an ideal octahedral d⁹ complex is correct?","Uneven eg occupancy often leads to distortion.",["No d electrons","Strong Jahn–Teller distortion is common","Always perfectly cubic","It must be diamagnetic"],1,"Octahedral d⁹ complexes often show strong Jahn–Teller distortion."),
+make("Which statement about a pure noncompetitive inhibitor is correct?","It lowers Vmax without changing Km in the simple model.",["Raises Vmax","Lowers Vmax; Km unchanged","Lowers Km only","No effect"],1,"Pure noncompetitive inhibition decreases Vmax while leaving Km unchanged."),
+make("Which statement about an uncompetitive inhibitor is correct?","It binds the enzyme-substrate complex.",["Binds free enzyme only","Binds ES and lowers apparent Km and Vmax","Raises both Km and Vmax","No kinetic effect"],1,"Uncompetitive inhibitors bind ES and lower both apparent Km and Vmax."),
+make("Which statement about the Hill coefficient is correct?","A value above one indicates positive cooperativity.",["Always zero","Above 1 indicates positive cooperativity","It measures protein mass","It is pH"],1,"A Hill coefficient greater than one indicates positive cooperativity."),
+make("Which statement about the Jahn–Teller effect is correct?","Distortion can remove electronic degeneracy and lower energy.",["It always increases symmetry","Distortion can remove degeneracy and lower energy","It occurs only in s-block atoms","It is a reaction order"],1,"Jahn–Teller distortion removes degeneracy and lowers energy."),
+make("Which statement about FRET is correct?","Energy transfer is non-radiative and distance-dependent.",["A nuclear reaction","Distance-dependent energy transfer between fluorophores","A titration","Covalent bond formation"],1,"FRET is non-radiative energy transfer between suitably close donor and acceptor fluorophores."),
+make("Which law describes X-ray diffraction from crystal planes?","It relates wavelength, angle and plane spacing.",["Bragg’s law","Raoult’s law","Beer–Lambert law","Hess’s law"],0,"Bragg’s law is nλ = 2d sinθ."),
+make("Which statement about XPS is correct?","It measures electron binding energies after X-ray irradiation.",["It measures neutron number","It measures electron binding energies using X-rays","It measures pH","It measures molecular rotation"],1,"XPS analyses photoelectron binding energies to determine composition and chemical states."),
+make("Which statement about the Debye–Hückel limiting law is correct?","It applies to very dilute electrolyte solutions.",["Concentrated solutions","Very dilute electrolyte solutions","Polymer melts","Reaction kinetics"],1,"The limiting law approximates activity coefficients at low ionic strength."),
+make("Which statement about a second-order reaction rate = k[A]² is correct?","A plot of 1/[A] against time is linear.",["[A] vs time is linear","1/[A] vs time is linear","ln[A] vs time is linear","Rate is constant"],1,"The integrated second-order law gives a straight line for 1/[A] versus time."),
+make("Which statement about an SN1 reaction is correct?","The rate-determining step forms a carbocation.",["Rate depends on substrate and nucleophile","Rate depends only on substrate concentration","It requires backside attack","No carbocation forms"],1,"SN1 kinetics are first order in substrate."),
+make("Which statement about oxidative addition is correct?","The metal oxidation state and coordination number usually rise by two.",["Oxidation state drops by two","Both commonly increase by two","Only a ligand leaves","It is proton transfer"],1,"Oxidative addition typically increases oxidation state and coordination number by two."),
+make("Which statement about reductive elimination is correct?","Two ligands couple and leave, lowering the metal oxidation state.",["Two ligands couple and leave","It adds two ligands","It raises oxidation state by two","It is always radical"],0,"Reductive elimination couples two ligands and typically lowers the metal oxidation state by two."),
+make("Which statement about the inert-pair effect is correct?","The ns² pair becomes less available for bonding in heavier p-block elements.",["Lower states become less stable down group","Lower oxidation states can become more stable down heavier groups","It affects noble gases only","It removes s electrons"],1,"The inert-pair effect stabilises lower oxidation states in heavier p-block elements."),
+make("Which statement about the common ion effect and Ksp is correct?","Ksp remains constant at a fixed temperature.",["Adding common ion changes Ksp","Common ion can reduce solubility without changing Ksp","Ksp becomes zero","Common ion always increases solubility"],1,"A common ion reduces solubility; Ksp remains constant at fixed temperature."),
+make("Which statement about a transition state is correct?","It is the high-energy arrangement at the top of the reaction barrier.",["An isolable intermediate","High-energy activated arrangement","Final product","Consumed catalyst"],1,"The transition state is the highest-energy arrangement along a reaction pathway."),
+make("Which statement about the standard hydrogen electrode is correct?","It is assigned a reference potential.",["E° = 0.00 V","E° = +1.00 V","It uses copper","It contains oxygen"],0,"The standard hydrogen electrode is assigned E° = 0.00 V."),
+make("Which statement about a direct band-gap semiconductor is correct?","Band extrema occur at the same crystal momentum.",["Different k values","Same k value","No band gap","Always metallic"],1,"A direct-gap semiconductor has band extrema at the same crystal momentum."),
+make("Which statement about lanthanide contraction is correct?","Poor shielding by 4f electrons increases effective nuclear attraction across the series.",["Perfect 4f shielding","Poor 4f shielding causes contraction","Only Group 1 affected","Radii increase sharply"],1,"Poor 4f shielding causes a gradual decrease in lanthanide radii."),
+make("Which statement about the Nernst slope at 25°C for a one-electron process is correct?","The value is about 0.0592 V per decade.",["5.92 mV","29.6 mV","59.2 mV","118.4 V"],2,"For n=1, the Nernst slope is approximately 59.2 mV per decade at 25°C.")
+];
+const topics=["Gas Identification","Qualitative Analysis","Oxidation States","Element Detective","Chemical Bonding","Acids & Bases","Metals & Extraction","Separation Techniques","Electrochemistry","Periodic Trends","Stoichiometry","Equilibrium","Reaction Kinetics","Organic Chemistry","Molecular Geometry","Atomic Structure","Coordination Chemistry","Thermodynamics","Spectroscopy","Analytical Chemistry","Advanced Redox","Equilibrium II","Organic Mechanisms","Quantum Chemistry","Transition Metals","Kinetics II","Electrochemical Cells","Acid-Base Mastery","Inorganic Chemistry","Molecular Orbital Theory","Coordination Expert","Reaction Mechanisms","Physical Chemistry","Organic Synthesis","Spectral Analysis","Periodic Expert","Bonding Expert","Thermodynamics Expert","Electrochemistry Expert","Analytical Expert","Expert Case 1","Expert Case 2","Expert Case 3","Expert Case 4","Expert Case 5","Master Case 1","Master Case 2","Master Case 3","Master Case 4","FINAL BOSS"];
+// Deterministic cycling gives five different cases within every level. Levels 41–50 use the expert bank.
+const levels=Array.from({length:50},(_,i)=>{const bank=i>=40?expert:core;const offset=(i*3)%bank.length;return Array.from({length:5},(_,j)=>bank[(offset+j*7)%bank.length]);});
+function load(){try{const d=JSON.parse(localStorage.getItem("chemverseChemicalDetective")||"{}");locked=Math.max(1,Math.min(50,Number(d.unlocked)||1));stars=d.stars&&typeof d.stars==="object"?d.stars:{}}catch(e){locked=1;stars={}}}
+function save(){try{localStorage.setItem("chemverseChemicalDetective",JSON.stringify({unlocked:locked,stars}))}catch(e){}}
+function starTotal(){return Object.values(stars).reduce((s,x)=>s+(Number(x)||0),0)}
+function refreshHome(){load();$("progressSaved").textContent=`Unlocked: ${locked} / 50`;$("starsSaved").textContent=`⭐ ${starTotal()} / 150`}
+function startMusic(){if(musicOn)music.play().catch(()=>{})}
+function sound(f,d,t="sine"){if(!soundOn)return;try{if(!ctx)ctx=new(window.AudioContext||window.webkitAudioContext)();if(ctx.state==="suspended")ctx.resume();const o=ctx.createOscillator(),g=ctx.createGain();o.connect(g);g.connect(ctx.destination);o.type=t;o.frequency.value=f;g.gain.setValueAtTime(.05,ctx.currentTime);g.gain.exponentialRampToValueAtTime(.001,ctx.currentTime+d);o.start();o.stop(ctx.currentTime+d)}catch(e){}}
+function click(){sound(620,.07)}function right(){sound(850,.12);setTimeout(()=>sound(1080,.14),100)}function wrong(){sound(210,.18,"triangle")}
+$("musicBtn").onclick=()=>{musicOn=!musicOn;$("musicBtn").textContent=musicOn?"🔊":"🔇";if(musicOn)startMusic();else music.pause()};
+$("soundBtn").onclick=()=>{soundOn=!soundOn;$("soundBtn").textContent=soundOn?"🎵":"🔕";if(soundOn)click()};
+function hideAll(){["home","levels","game","result"].forEach(id=>$(id).style.display="none")}
+function home(){hideAll();$("home").style.display="block";$("player").value=name;refreshHome()}
+function selectLevels(){name=$("player").value.trim()||"Detective";load();hideAll();$("levels").style.display="block";$("unlockedText").textContent=`Unlocked: ${locked} / 50`;$("totalStarsText").textContent=`⭐ ${starTotal()} / 150`;const g=$("levelGrid");g.innerHTML="";for(let n=1;n<=50;n++){const b=document.createElement("button"),done=stars[n]!==undefined;b.className="level"+(n<=locked?" open":"")+(done?" done":"");b.textContent=(done?"⭐ ":"")+n;b.disabled=n>locked;b.onclick=()=>{click();startMusic();startLevel(n)};g.appendChild(b)}}
+function startLevel(n){level=n;qi=0;points=0;hideAll();$("game").style.display="block";$("levelTitle").textContent=`LEVEL ${n} • ${topics[n-1]}`;$("score").textContent="0";showQuestion()}
+function showQuestion(){answered=false;const q=levels[level-1][qi];$("caseNo").textContent=`CASE ${qi+1} / 5`;$("fill").style.width=(qi*20)+"%";$("question").textContent=q.q;$("clue").textContent="🔎 CLUE: "+q.c;$("feedback").textContent="";$("nextBtn").style.display="none";const box=$("options");box.innerHTML="";q.o.forEach((v,i)=>{const b=document.createElement("button");b.className="option";b.textContent=String.fromCharCode(65+i)+". "+v;b.onclick=()=>answer(i);box.appendChild(b)})}
+let answered=false;
+function answer(i){if(answered)return;click();answered=true;const q=levels[level-1][qi],ok=i===q.a;if(ok){points+=10;right()}else wrong();$("score").textContent=points;$("feedback").textContent=(ok?"✅ Correct! +10 points. ":"❌ Not quite. ")+q.e;document.querySelectorAll(".option").forEach((b,j)=>{b.disabled=true;if(j===q.a)b.classList.add("correct");else if(j===i)b.classList.add("wrong")});$("fill").style.width=((qi+1)*20)+"%";$("nextBtn").style.display="block"}
+function next(){qi++;if(qi<5){showQuestion();return}finish()}
+function finish(){const earned=points===50?3:points>=40?2:points>=20?1:0;stars[level]=Math.max(Number(stars[level])||0,earned);if(level===locked&&locked<50)locked++;save();hideAll();$("result").style.display="block";$("finalName").textContent="Detective: "+name;$("finalScore").textContent=`${points} / 50 POINTS`;$("starResult").textContent=earned?"⭐".repeat(earned)+`  ${earned} / 3 STARS`:"No stars this time — investigate again!";$("message").textContent=points===50?"Perfect investigation! All five cases solved.":points>=40?"Excellent detective work!":points>=20?"Good work. Review the clues and try to earn more stars.":"Keep investigating. Practice makes a sharper detective.";if(level===50){$("message").textContent+=" You have completed the entire Chemical Detective campaign!";$("nextLevelBtn").style.display="none"}else $("nextLevelBtn").style.display=level<locked?"block":"none";refreshHome()}
+$("continueBtn").onclick=()=>{name=$("player").value.trim();if(!name){alert("Please enter your detective name.");$("player").focus();return}startMusic();startLevel(locked)};
+$("selectBtn").onclick=()=>{click();if(!$("player").value.trim()){$("player").value="Detective"}selectLevels()};
+$("backBtn").onclick=()=>{click();home()};$("nextBtn").onclick=()=>{click();next()};$("nextLevelBtn").onclick=()=>{click();startLevel(level+1)};$("casesBtn").onclick=()=>{click();selectLevels()};$("homeBtn").onclick=()=>{click();home()};
+refreshHome();
+</script></body></html>
